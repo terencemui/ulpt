@@ -111,3 +111,17 @@ ulpt/
 - Rigs and shared props live in `assets/template.html` (ULPT CHARACTERS part), never only in an episode. Each episode starts from a copy of it (the template is one inline module and can't import). Episode-only props stay in the episode's copy until a second video reuses them.
 - Each episode: CLAUDE.md = stable context, script.md = the deliverable that gets revised.
 - Subfolder CLAUDE.md files load lazily when launched from the root. Launch Claude Code from the episode folder (or `assets/` for rig work) so both it and the root file load at startup.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `terencemui/ulpt`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
