@@ -4,3 +4,5 @@
 .claude/settings.local.json
 episodes/*/out/
 *.snaps/
+__pycache__/
+.claude/worktrees/
