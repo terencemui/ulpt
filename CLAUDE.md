@@ -5,7 +5,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 ## Main character: Kevin
 - 30-year-old Asian man.
 - Obsessed with saving time and money. Frugal at all costs.
-- Comedic engine: **deadpan and serious**, plus **smug genius**. He delivers absurdly cheap schemes with total sincerity, then does a quiet victory lap after each saved dollar.
+- Comedic engine: **deadpan and serious**, plus **smug genius**. He delivers absurdly cheap schemes with total sincerity.
 - Frugality is his own quirk. It is not tied to his ethnicity. No ethnic stereotypes in design, voice, or jokes.
 - **Look:** faded sage green hoodie, free conference lanyard, short black hair, plain sneakers. Slightly worn but proud. Drives a beat-up car.
 - **Expressions:** smug, deadpan, panicked, frozen.
@@ -13,7 +13,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Antagonist: Daniel
 - Also Asian. Kevin's rival and foil.
-- A gym-bro influencer: tight athletic shirt, sunglasses on his head, protein shaker, hands out business cards. The flashy opposite of Kevin.
+- A gym-bro influencer: tight athletic shirt, sunglasses on his head, protein shaker. The flashy opposite of Kevin.
 - Plays the same games as Kevin and can turn them back on him.
 - **Expressions:** smirk.
 - Same rule as Kevin: no ethnic stereotypes. The rivalry comes from character, not culture.
