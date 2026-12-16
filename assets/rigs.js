@@ -547,6 +547,13 @@ Object.assign(FACES, {
 });
 const BLACK_HAIR = '#1c1a1d';
 
+// ---------------------------------------------------------- KIT OVERRIDES: every fix to the frozen STYLE KIT lives here. Re-check them all after a kit upgrade.
+// face edge: the hair (and any hat) cast a noisy shadow-map edge onto the side of the head, a blotchy skin-coloured line that
+// follows the hairline and shows in profile and 3/4. Hair and hats stop casting shadows; the head itself still does.
+const kitMakeKid = makeKid;
+makeKid = (s) => { const K = kitMakeKid(s); K.head.children.slice(1).forEach((o) => o.traverse((m) => { m.castShadow = false; })); return K; };
+// ---------------------------------------------------------- end of KIT OVERRIDES
+
 // Kevin: faded sage green hoodie, free conference lanyard, short black hair, plain sneakers
 function makeKevin() {
   const K = makeKid({ skin: '#e9c09a', shirt: '#8fa58c', hoodie: true, string: '#d9d9d6', pants: '#4b5670', shoes: '#ebe7de', sole: '#cdc8bd', hair: ['short', BLACK_HAIR], face: { brow: BLACK_HAIR } });
