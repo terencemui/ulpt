@@ -557,6 +557,14 @@ function addGrips(K) {
 // hold(K.gripR, phone): puts an item in a Grip, dropping whatever was there (one per Grip). hold(grip, null) empties it. Returns the item
 function hold(grip, item) { grip.clear(); if (item) grip.add(item); return item; }
 
+// ---------------------------------------------------------- KIT OVERRIDES: every fix to the frozen STYLE KIT lives here. Re-check them all after a kit upgrade.
+// face edge: the hair (and any hat or kit glasses) cast a noisy shadow-map edge onto the side of the head, a blotchy skin-coloured
+// line that follows the hairline and shows in profile and 3/4. Everything the kit puts on the head stops casting shadows; the
+// head shape itself (the kit's first child of K.head) still does. Wraps makeKid, so it reaches every Rig and every kit kid.
+const kitMakeKid = makeKid;
+makeKid = (s) => { const K = kitMakeKid(s), skull = K.head.children[0]; K.head.traverse((m) => { if (m !== skull) m.castShadow = false; }); return K; };
+// ---------------------------------------------------------- end of KIT OVERRIDES
+
 // Kevin: faded sage green hoodie, free conference lanyard, short black hair, plain sneakers
 function makeKevin() {
   const K = addGrips(makeKid({ skin: '#e9c09a', shirt: '#8fa58c', hoodie: true, string: '#d9d9d6', pants: '#4b5670', shoes: '#ebe7de', sole: '#cdc8bd', hair: ['short', BLACK_HAIR], face: { brow: BLACK_HAIR } }));
