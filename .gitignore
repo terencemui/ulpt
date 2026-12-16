@@ -1,0 +1,5 @@
+.DS_Store
+.venv/
+.work/
+.claude/settings.local.json
+episodes/*/out/

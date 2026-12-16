@@ -1,0 +1,113 @@
+# ULPT: Unethical Life Pro Tips (Kevin)
+
+Animated short-form video series. Each video is a script explaining one "unethical life pro tip", in the spirit of r/UnethicalLifeProTips, delivered by Kevin. Animations are made in code with three.js via `/animation-skills:roblox`. Roblox style only: every asset and episode uses it.
+
+## Main character: Kevin
+- 30-year-old Asian man.
+- Obsessed with saving time and money. Frugal at all costs.
+- Comedic engine: **deadpan and serious**, plus **smug genius**. He delivers absurdly cheap schemes with total sincerity, then does a quiet victory lap after each saved dollar.
+- Frugality is his own quirk. It is not tied to his ethnicity. No ethnic stereotypes in design, voice, or jokes.
+- **Look:** faded sage green hoodie, free conference lanyard, short black hair, plain sneakers. Slightly worn but proud. Drives a beat-up car.
+- **Expressions:** smug, deadpan, panicked, frozen.
+- **Voice:** first-person deadpan narrator, in the style of a serious tutorial.
+
+## Antagonist: Daniel
+- Also Asian. Kevin's rival and foil.
+- A gym-bro influencer: tight athletic shirt, sunglasses on his head, protein shaker, hands out business cards. The flashy opposite of Kevin.
+- Plays the same games as Kevin and can turn them back on him.
+- **Expressions:** smirk.
+- Same rule as Kevin: no ethnic stereotypes. The rivalry comes from character, not culture.
+
+## Cast and narration rules
+- Cast so far: Kevin and Daniel only. No supporting cast yet; characters outside this pair stay off screen unless a script needs them.
+- Characters never speak. Kevin's voiceover carries the story, and captions are 1-3 words.
+- Silent beats are fine and often funnier than narrating them.
+
+## Tone
+- **Profanity:** light swearing (around 1-3 f-bombs per video) is allowed in the narration. **On-screen captions must always censor it** with an asterisk: `F*CK`, `F*CKING`, `F*CKED`, never the full word. `script.md` and caption text use the censored form. `vo-elevenlabs.txt` and `script.json` (used for word timing against the audio) keep the real spelling so the voice says it. When matching caption timings to words, map `F*CKING` to the spoken "fucking".
+- Slightly humorous and tongue-in-cheek, but the advice itself is delivered seriously.
+- Tips are **petty and gray-area**: legal but sneaky. Loopholes, free samples, return policies, haggling, and similar. Nothing illegal, harmful, or fraudulent. This keeps the channel monetizable and platform-safe.
+- When a tip edges toward real wrongdoing (for example, leaving a note after a bump), keep the damage a tiny, obviously cartoon tap and let Kevin's serious framing be the joke. No real-world how-to detail.
+
+## Video format
+- Vertical 9:16, (aim for about 30-45), one tip per video. Check the length against the final ElevenLabs take, not the Kokoro draft: ElevenLabs runs about 30% slower than the draft, so write roughly 150 words and add extra narration lines (not silent padding) if the take comes in short.
+- Structure: hook, the tip, a funny payoff. No running savings tally.
+- Style: Roblox-type blocky 3D (soft rounded plastic people, simple drawn faces, bright clean sets, big clear poses, 1-3 word white captions with a dark outline, timed to voiceover). Silly, never scary. No Roblox logos, avatars or game names.
+
+## Production plan
+1. **Reusable assets first**, built with `/animation-skills:roblox`:
+   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part of `assets/template.html`. Preview: `assets/sheet/kevin-daniel.mp4`.
+   - See `assets/CLAUDE.md` for usage and known rough edges.
+2. Each episode builds its own props and sets. Episode-only items stay in the episode until a second video reuses them.
+3. Then scripts and videos, one per tip.
+
+## Workflow (per episode)
+1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration, captions) and the tagged `vo-elevenlabs.txt`. Revise with the user until approved.
+2. **Animate + draft voiceover:** run `/animation-skills:roblox` in the episode's `scene/`, starting from a copy of `assets/template.html`. The draft voiceover (Kokoro) exists only to time the animation and captions. Claude does not call the ElevenLabs MCP.
+3. **Review:** the user watches the render and approves or asks for changes (script, animation, or both).
+4. **Final voiceover (user, manual):** after approval, the user generates the final voice in ElevenLabs from `vo-elevenlabs.txt` and drops it at `scene/audio/vo.wav`.
+5. **Re-time and final render:** re-run word timings on the final `vo.wav`, update caption and beat timings to match, and render the final video.
+
+## Open questions
+- Fixed sign-off or catchphrase, if any.
+- Does the series need a supporting cast beyond Kevin and Daniel?
+
+## Voiceover
+- **Draft voice (Claude):** a Kokoro voice, used only to time the animation and captions. The roblox skill has no voice tool. The kit's Kokoro script is `skills/stick-figure/engine/tools/tts_kokoro.py`. Needs `kokoro-onnx`, `scipy` and `soundfile`, which are not installed yet (see Environment).
+- **Final voice (user, manual):** the user generates it in ElevenLabs from `vo-elevenlabs.txt` after approving the animation. Claude does not call the ElevenLabs MCP for this series, unless the user asks.
+- Planned ElevenLabs voice: Lazarus Liew - Southeast Asian English (`voice_id` `yEgon8WYkQ5wZh49byZr`), model `eleven_v4`.
+- Output goes to `audio/vo.wav` in the episode's `scene/`. Convert the final take with `ffmpeg -i <take> -ac 1 -ar 44100 audio/vo.wav` if needed. The final file replaces the draft, so timings must be re-run.
+- The roblox build renders a silent mp4. Add the voice afterwards: `ffmpeg -i video.mp4 -i audio/vo.wav -c:v copy -c:a aac -shortest final.mp4`.
+
+### ElevenLabs audio tags (v3/v4)
+These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. Inline in square brackets. Source: ElevenLabs docs (Eleven v3 prompting guide, audio tags help page). Tags are examples, not a fixed list. Test before relying on one.
+- **Models:** `eleven_v4` (recommended), `eleven_v3`, `eleven_v4_turbo`.
+- **Tone for Kevin:** a flat take with no tags may sound boring. Keep the delivery serious, and use an official tag (`[sarcastic]`, `[mischievously]`, `[slowly]`) only on punchlines. Listen to each take.
+- **Full tag list** (from the ElevenLabs MCP's `eleven_v4` model guide). Tags are free-form words, placed right before the words they color, and a tag holds until the next one. Stack tags for layered emotion (`[sad] [whispers] ...`). Describe how the line is *spoken*, not what the speaker does. Plain words, no hyphens.
+  - **Emotion:** `[excited]`, `[happy]`, `[sad]`, `[angry]`, `[nervous]`, `[curious]`, `[sarcastic]`, `[surprised]`, `[tired]`, `[warmly]`
+  - **Delivery:** `[whispers]`, `[shouting]`, `[softly]`, `[dramatically]`, `[mischievously]`, `[cautiously]`, `[slowly]`
+  - **Voice quality:** `[deep voice]`, `[high voice]`, `[raspy]`, `[breathless]`, `[trembling voice]`, `[childlike voice]`, `[elderly voice]`
+  - **Non-verbal:** `[laughs]`, `[laughs harder]`, `[chuckles]`, `[giggles]`, `[sighs]`, `[exhales]`, `[gasps]`, `[clears throat]`, `[crying]`, `[snorts]`
+  - **Pauses:** `[short pause]`, `[pause]`, `[long pause]`
+  - **Dialogue timing:** `[interrupting]`, `[jumping in]`, `[overlapping]` (not needed: Kevin is the only voice)
+  - **Sound effects, accents, singing** (only on request): `[applause]`, `[clapping]`, `[gunshot]`, `[explosion]`, `[swallows]`, `[gulps]`; `[strong X accent]`; `[singing]`
+  - **Only use tags from this list.** Do not invent tags (no `[deadpan]`, `[smug]`, `[dryly]` and the like). For a flat read, leave the tag off and let punctuation and the voice carry it.
+- **Reactions:** `[sighs]`, `[exhales]`, `[clears throat]`, `[chuckles]`.
+- **Pauses:** `[pause]`, `[short pause]`, `[long pause]`. SSML `<break>` tags are NOT supported on v3/v4. Ellipses (`...`) add weight, dashes add a short pause, CAPITALS add emphasis.
+- **Rules:**
+  - Pick a voice that already sounds deadpan. Tags can't force a delivery the voice doesn't have.
+  - Tags must describe something audible. No `[music]`, `[standing]` and the like.
+  - Use few tags. A mismatched tag can get read aloud, so listen to each take.
+  - ElevenLabs sound-effect tags (`[gunshot]`, `[applause]`, `[explosion]`) are not for our foley. Sound effects are not planned for now.
+  - Settings: `eleven_v4` and `eleven_v3` have no `speed` setting. Pace with `[slowly]` and `[pause]`. Tone changes go in tags, not `voice_settings`.
+
+## Environment (roblox setup)
+- Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Build with `python3 "$SKILL_DIR/build.py" <spec.json>`. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode.
+- Skill kit: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/kit`. Node packages, Playwright Chromium and the word-timing model (Parakeet) are installed there. Rendering works.
+- **Python lives in `ulpt/.venv`** (Python 3.12, numpy + sherpa-onnx only). Use it as the skill's `$PY`: the skill's default `$KIT/.venv` does not exist and must not be created.
+  - Word timings: `.venv/bin/python "$KIT/words.py" audio/vo.wav script.json` (tested on the model's sample audio). `captions.py` needs no packages.
+  - Not installed yet: `kokoro-onnx`, `scipy`, `soundfile`. They are needed for the draft voice.
+- The draft voice needs the kit's Kokoro voice. Prefer installing its packages into `ulpt/.venv` over running `setup.sh --voice`, which would create `kit/.venv`.
+
+## Directory structure
+```
+ulpt/
+├── CLAUDE.md              # series bible (this file)
+├── SCRIPTWRITING.md       # script craft principles + pre-draft checklist
+├── assets/                # reusable across all episodes
+│   ├── CLAUDE.md          # rig usage, known issues
+│   ├── template.html      # roblox style kit + Kevin and Daniel rigs + character-sheet scene
+│   ├── sheet.roblox.json  # spec for the character sheet
+│   └── sheet/             # character-sheet preview (mp4 + contact sheet)
+└── episodes/
+    ├── 01-airplane-mode/
+    │   ├── CLAUDE.md          # episode context (ULPT, notes, open questions)
+    │   ├── script.md          # narration, beats, captions
+    │   ├── vo-elevenlabs.txt  # text sent to ElevenLabs
+    │   ├── scene/             # episode project: copy of assets/template.html (SCENE replaced) + its spec
+    │   └── out/               # renders and audio
+    └── 02-.../
+```
+- Rigs and shared props live in `assets/template.html` (ULPT CHARACTERS part), never only in an episode. Each episode starts from a copy of it (the template is one inline module and can't import). Episode-only props stay in the episode's copy until a second video reuses them.
+- Each episode: CLAUDE.md = stable context, script.md = the deliverable that gets revised.
+- Subfolder CLAUDE.md files load lazily when launched from the root. Launch Claude Code from the episode folder (or `assets/` for rig work) so both it and the root file load at startup.
