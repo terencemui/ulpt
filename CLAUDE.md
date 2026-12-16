@@ -36,14 +36,14 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Production plan
 1. **Reusable assets first**, built with `/animation-skills:roblox`:
-   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part of `assets/template.html`. Preview: `assets/sheet/kevin-daniel.mp4`.
+   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the one shared source (ADR 0001). Character sheet: `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
    - See `assets/CLAUDE.md` for usage and known rough edges.
 2. Each episode builds its own props and sets. Episode-only items stay in the episode until a second video reuses them.
 3. Then scripts and videos, one per tip.
 
 ## Workflow (per episode)
 1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration, captions) and the tagged `vo-elevenlabs.txt`. Revise with the user until approved.
-2. **Animate + draft voiceover:** run `/animation-skills:roblox` in the episode's `scene/`, starting from a copy of `assets/template.html`. The draft voiceover (Kokoro) exists only to time the animation and captions. Claude does not call the ElevenLabs MCP.
+2. **Animate + draft voiceover:** run `/animation-skills:roblox` in the episode's `scene/`, writing only a scene script (`scene.js`) and its spec (with `"scene": "scene.js"`). Never copy the rigs or the template into the episode. Build with the wrapper: `python3 ../../../assets/build.py <spec.json>` (same flags as the skill's build, e.g. `--snap`). The draft voiceover (Kokoro) exists only to time the animation and captions. Claude does not call the ElevenLabs MCP.
 3. **Review:** the user watches the render and approves or asks for changes (script, animation, or both).
 4. **Final voiceover (user, manual):** after approval, the user generates the final voice in ElevenLabs from `vo-elevenlabs.txt` and drops it at `scene/audio/vo.wav`.
 5. **Re-time and final render:** re-run word timings on the final `vo.wav`, update caption and beat timings to match, and render the final video.
@@ -82,7 +82,7 @@ These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. In
   - Settings: `eleven_v4` and `eleven_v3` have no `speed` setting. Pace with `[slowly]` and `[pause]`. Tone changes go in tags, not `voice_settings`.
 
 ## Environment (roblox setup)
-- Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Build with `python3 "$SKILL_DIR/build.py" <spec.json>`. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode.
+- Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Don't run its `build.py` directly: build through `assets/build.py <spec.json>`, which pastes the shared rigs and the spec's scene into one page and then runs the skill's build. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode. The wrapper is pinned to skill v1.2.0 and stops if the frozen STYLE KIT in `assets/rigs.js` was edited.
 - Skill kit: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/kit`. Node packages, Playwright Chromium and the word-timing model (Parakeet) are installed there. Rendering works.
 - **Python lives in `ulpt/.venv`** (Python 3.12, numpy + sherpa-onnx only). Use it as the skill's `$PY`: the skill's default `$KIT/.venv` does not exist and must not be created.
   - Word timings: `.venv/bin/python "$KIT/words.py" audio/vo.wav script.json` (tested on the model's sample audio). `captions.py` needs no packages.
@@ -96,19 +96,22 @@ ulpt/
 ├── SCRIPTWRITING.md       # script craft principles + pre-draft checklist
 ├── assets/                # reusable across all episodes
 │   ├── CLAUDE.md          # rig usage, known issues
-│   ├── template.html      # roblox style kit + Kevin and Daniel rigs + character-sheet scene
+│   ├── rigs.js            # shared source: frozen roblox STYLE KIT (v1.2.0) + our layer (Kevin and Daniel rigs, faces)
+│   ├── shell.html         # shared page shell
+│   ├── build.py           # build wrapper (shell + rigs.js + scene -> skill build); test_build.py tests it
+│   ├── sheet.scene.js     # character-sheet scene
 │   ├── sheet.roblox.json  # spec for the character sheet
-│   └── sheet/             # character-sheet preview (mp4 + contact sheet)
+│   └── sheet/             # character sheet render (mp4 + contact sheet)
 └── episodes/
     ├── 01-airplane-mode/
     │   ├── CLAUDE.md          # episode context (ULPT, notes, open questions)
     │   ├── script.md          # narration, beats, captions
     │   ├── vo-elevenlabs.txt  # text sent to ElevenLabs
-    │   ├── scene/             # episode project: copy of assets/template.html (SCENE replaced) + its spec
+    │   ├── scene/             # episode project: scene script (scene.js) + its spec, built with assets/build.py
     │   └── out/               # renders and audio
     └── 02-.../
 ```
-- Rigs and shared props live in `assets/template.html` (ULPT CHARACTERS part), never only in an episode. Each episode starts from a copy of it (the template is one inline module and can't import). Episode-only props stay in the episode's copy until a second video reuses them.
+- Rigs and shared props live in `assets/rigs.js` (ULPT CHARACTERS part), never in an episode. Episodes hold only their scene; `assets/build.py` pastes the shared source in at build time, so every build uses the current Rigs. Episode-only props and Bits stay in the episode's scene until a second video reuses them, then move to `rigs.js`.
 - Each episode: CLAUDE.md = stable context, script.md = the deliverable that gets revised.
 - Subfolder CLAUDE.md files load lazily when launched from the root. Launch Claude Code from the episode folder (or `assets/` for rig work) so both it and the root file load at startup.
 

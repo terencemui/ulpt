@@ -1,10 +1,17 @@
 # assets
 
-Everything here is in the `/animation-skills:roblox` style.
+Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/adr/0001-one-rig-source-inlined-at-build.md`) and the glossary in `CONTEXT.md`.
 
-- `template.html` is the skill's template in three parts: **STYLE KIT** (the skill's code, unchanged), **ULPT CHARACTERS** (`makeKevin()`, `makeDaniel()` and the series faces), and **SCENE** (a character sheet).
-- The template is one inline module, so the rigs can't be imported. An episode copies `template.html` next to its spec, keeps STYLE KIT and ULPT CHARACTERS, and replaces SCENE. Rig fixes go here first, then into each episode's copy.
-- Rebuild the sheet from this folder: `python3 "$SKILL_DIR/build.py" sheet.roblox.json` (add `--snap 0.3,2.9,3.5` for stills). The output goes to `sheet/`. `.work/` is the build cache and can be deleted.
+- `rigs.js` is the one shared source, in two parts: the **STYLE KIT** (a frozen, exact copy of the roblox skill v1.2.0 kit) and **ULPT CHARACTERS**, our layer (`makeKevin()`, `makeDaniel()`, Signature items and the series faces).
+- Never edit the STYLE KIT part. Fixes to kit problems go in our layer as overrides. `build.py` stops the build if the frozen copy no longer matches the skill's kit.
+- Taking a kit update is deliberate: diff the new skill kit against the frozen copy, swap it in, bump the version in `SKILL_DIR` in `build.py`, then re-render and approve the character sheet.
+- `shell.html` is the shared page shell (head, canvas, the `__SPEC__`/`__DURATION__` placeholders). Episodes don't copy it.
+- `build.py` is the build wrapper. It pastes `rigs.js` and the spec's scene into the shell, then runs the skill's own `build.py` on it. Same flags and spec fields (`--snap`, `hold`, `out`, captions), plus `"scene"`: the scene script, relative to the spec. Don't set `"template"`.
+- An episode holds only its scene script and spec, e.g. `scene/scene.js` and `scene/ep.roblox.json` with `{"scene": "scene.js", "hold": 35, "out": "../out/ep.mp4"}`. Build it with `python3 <repo>/assets/build.py ep.roblox.json`.
+- Character sheet: `sheet.scene.js` + `sheet.roblox.json`. Rebuild from this folder with `python3 build.py sheet.roblox.json` (add `--snap 0.3,2.9,3.5` for stills). The output goes to `sheet/`. A Rig change counts as done only once the user approves the re-rendered sheet.
+- The assembled page and the skill's build cache go under the spec folder's `.work/ulpt/` (git-ignored, deletable). Snapshots go to `<out>.snaps/` (git-ignored).
+- Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard and a `--snap` smoke build of the sheet; a few seconds).
+- Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
