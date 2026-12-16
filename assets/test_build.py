@@ -2,6 +2,7 @@
     python3 -m unittest assets/test_build.py   # assembly, guard, and the --snap smoke build (a few seconds)
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -88,6 +89,20 @@ class SetSpecs(unittest.TestCase):
             self.assertEqual(spec['scene'], '../setsheet.scene.js', spec_path.name)
             self.assertEqual(spec['out'], f'../sheet/sets/{name}.mp4', spec_path.name)
             self.assertIn(f'SETS.{name} = ', (build.SETS_DIR / f'{name}.js').read_text(encoding='utf-8'))
+
+
+class Faces(unittest.TestCase):
+    def face(self, name):
+        m = re.search(r'^\s*' + name + r': (\{.*?\})', build.RIGS.read_text(encoding='utf-8'), re.M)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_series_faces_defined(self):
+        for name in ('deadpan', 'smug', 'panicked', 'frozen', 'angry', 'squint', 'smirk', 'annoyed'):
+            self.face(name)
+
+    def test_panicked_is_not_scared(self):
+        self.assertNotEqual(self.face('panicked'), self.face('scared'))
 
 
 class Smoke(unittest.TestCase):
