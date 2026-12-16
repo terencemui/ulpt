@@ -537,7 +537,7 @@ const onScreen = (camera, x, y, z) => { const v = new THREE.Vector3(x, y, z).pro
 // ##################################################################################################
 // #  ULPT CHARACTERS   Our layer: Rigs, Signature items, series faces. Edit only here, in assets.  #
 // ##################################################################################################
-// faces from the series bible. Kevin: deadpan smug panicked frozen angry squint. Daniel: smirk annoyed
+// series faces. Kevin: deadpan smug panicked frozen (the bible's), angry squint. Daniel: smirk (the bible's), annoyed
 Object.assign(FACES, {
   deadpan: { eyes: 'dot', brow: 0, lift: -10, mouth: 'line' },
   smug: { eyes: 'closed', brow: 10, lift: -6, mouth: 'side', look: [14, 0] },
@@ -548,7 +548,8 @@ Object.assign(FACES, {
   smirk: { eyes: 'dot', brow: 14, lift: -4, mouth: 'side', look: [12, 0] },
   annoyed: { eyes: 'dot', brow: 22, lift: -8, mouth: 'wavy', look: [-24, 6] },
 });
-// eyes 'squint': two narrow slits. The kit draws no eyes for a type it doesn't know, so they're painted onto its texture here
+// eyes 'squint': two narrow slits. The kit draws no eyes for a type it doesn't know, so they're painted onto its texture here.
+// Copies the kit's face transform and eye spots (slits sit 4 px below the eye centre, nearer the lid): re-check after a kit upgrade
 const kitFaceTexture = faceTexture;
 faceTexture = (name, o = {}) => once('u' + name + JSON.stringify(o), () => {
   const t = kitFaceTexture(name, o), f = FACES[name];
@@ -577,6 +578,7 @@ function hold(grip, item) { grip.clear(); if (item) grip.add(item); return item;
 // head shape itself (the kit's first child of K.head) still does. Wraps makeKid, so it reaches every Rig and every kit kid.
 const kitMakeKid = makeKid;
 makeKid = (s) => { const K = kitMakeKid(s), skull = K.head.children[0]; K.head.traverse((m) => { if (m !== skull) m.castShadow = false; }); return K; };
+// (the faceTexture wrapper for eyes 'squint', with the series faces above, also leans on kit internals: re-check it too)
 // ---------------------------------------------------------- end of KIT OVERRIDES
 
 // Kevin: faded sage green hoodie, free conference lanyard, short black hair, plain sneakers
