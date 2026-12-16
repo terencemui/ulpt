@@ -3,3 +3,4 @@
 .work/
 .claude/settings.local.json
 episodes/*/out/
+*.snaps/

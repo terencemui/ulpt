@@ -1,24 +1,3 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<style>
-@font-face{font-family:'Montserrat';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#cdbfa6}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#cdbfa6}
-#c,#words{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
-#words text{font:800 100px/1 'Montserrat',sans-serif;text-anchor:middle;fill:#fff;stroke:#1b1a20;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
-</style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-</head>
-<body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
-<canvas id="c" width="1080" height="1920"></canvas>
-<svg id="words" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
-<script type="module">
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-const SPEC = __SPEC__;
-
 // ##################################################################################################
 // #  STYLE KIT   keep this part as it is and write your own SCENE below.                           #
 // #  Units: 1 = one "stud". A kid is 5.2 tall and faces +z (towards the camera). Angles in degrees.#
@@ -555,9 +534,8 @@ function caption(text, { t0, t1 = Infinity, x = 540, y = 1130, size = 100, tilt 
 // where a point of the 3D world is on the picture, in px
 const onScreen = (camera, x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x * .5 + .5) * W, (.5 - v.y * .5) * H]; };
 
-
 // ##################################################################################################
-// #  ULPT CHARACTERS   Kevin and Daniel. Keep this part in every episode; edit it here, in assets.  #
+// #  ULPT CHARACTERS   Our layer: Rigs, Signature items, series faces. Edit only here, in assets.  #
 // ##################################################################################################
 // faces from the series bible. Kevin: deadpan smug panicked frozen. Daniel: smirk
 Object.assign(FACES, {
@@ -595,30 +573,3 @@ function makeDaniel() {
   add(K.shaker, tube(.31, .2), '#c8ff3d', 0, .57, 0); add(K.shaker, tube(.09, .14), '#c8ff3d', 0, .74, 0);
   return K;
 }
-
-// ##################################################################################################
-// #  SCENE   Character sheet: Kevin and Daniel turn around and run through their faces.            #
-// #  An episode copies this file and replaces everything below.                                    #
-// ##################################################################################################
-const stage = makeStage({ sky: '#bfe3ff' }), { scene, camera } = stage;
-const ground = add(scene, shaded(new THREE.CircleGeometry(30, 48)), '#eee6d6', 0, 0, 0, -90); ground.castShadow = false;
-const kevin = makeKevin(), daniel = makeDaniel(); scene.add(kevin.root, daniel.root);
-const CAST = [{ K: kevin, x: -2.2, faces: ['deadpan', 'smug', 'panicked', 'frozen'], s: 0 }, { K: daniel, x: 2.0, faces: ['smirk', 'smirk', 'smirk', 'smirk'], s: 1.7 }];
-camera.position.set(0, 3.8, 15); camera.lookAt(0, 2.6, 0); camera.updateMatrixWorld();
-const names = [caption('KEVIN', { t0: 0, x: 300, y: 1500, size: 84 }), caption('DANIEL', { t0: 0, x: 770, y: 1500, size: 84 })];
-const yawAt = (t) => track(t, [[0, 0], [2.4, 0], [2.7, 35], [3.0, 35], [3.3, 90], [3.6, 90], [3.95, 180], [4.4, 180]]);
-
-function renderAt(t) {
-  const step = Math.min(3, Math.floor(t / .6));
-  for (const c of CAST) {
-    const p = POSES.stand(t, c.s);
-    if (c.K === daniel) p.armR = [10, 8, 80];                     // shaker up in front of him
-    pose(c.K, { ...p, x: c.x, yaw: c.x < 0 ? yawAt(t) : -yawAt(t), face: c.faces[step] });
-  }
-  stage.render(); names.forEach((f) => f(t));
-}
-window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
-renderAt(window.__hfThreeTime || 0);
-</script>
-</div>
-</body></html>
