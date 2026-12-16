@@ -17,7 +17,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
 - Kevin: faded sage green hoodie (`#8fa58c`), blue lanyard and badge, short black hair, plain off-white sneakers.
 - Daniel: red athletic tee, widened torso and arms, spiky hair, sunglasses up on his head, black and neon sneakers. `daniel.shaker` is a group in his right fist. It stands upright when the forearm points forwards (`armR: [10, 8, 80]`). Hide it with `daniel.shaker.visible = false`.
-- Kit override (face edge): hair and hats don't cast shadows, so the hair's noisy shadow edge no longer shows on the side of the head in profile. The head still casts.
+- Kit override (face edge): wraps `makeKid` so hair, hats and kit glasses don't cast shadows, so the hair's noisy shadow edge no longer shows on the side of the head in profile. The head still casts.
 - Faces added to `FACES`: `deadpan`, `smug`, `panicked`, `frozen` (Kevin) and `smirk` (Daniel). Every kit face still works.
 
 ## Known rough edges
