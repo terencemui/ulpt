@@ -17,11 +17,12 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Each Set or Prop is one file, `sets/<name>.js`, that registers `SETS.<name> = { make(scene), ... }`. `build.py` pastes every `sets/*.js` in after `rigs.js`, so every episode can call `SETS.<name>.make(scene)`. A Set file only registers; it builds nothing until `make` is called.
 - Set sheet: `setsheet.scene.js` shows one Set or Prop, picked by the spec's `"set"`: a slow orbit for 6 s, then the 9:16 episode framing to the end, with Kevin (deadpan) and Daniel (smirk) standing in it for scale. The skill prints `note: ignoring unknown spec fields: set`; that's expected, the field still reaches the page.
 - Add a Set or Prop (only new files, so parallel branches merge cleanly; don't edit another Set's files or `setsheet.scene.js`):
-  1. Copy `sets/placeholder.js` to `sets/<name>.js`, rename `SETS.placeholder` to `SETS.<name>` and write `make(scene)`. The other fields are optional framing for the sheet (commented in the placeholder): `prop: true` gives a Prop a plain floor and a full orbit; `stage` (makeStage options), `cast` (Kevin's and Daniel's `[x, z]`), `orbit` and `shot`.
+  1. Pick `<name>`: a JS identifier, snake_case (`parking_lot`, not `parking-lot`). Copy `sets/placeholder.js` to `sets/<name>.js`, rename `SETS.placeholder` to `SETS.<name>` and write `make(scene)`. The other fields are optional framing for the sheet (commented in the placeholder): `prop: true` gives a Prop a plain floor and a full orbit; `stage` (makeStage options), `cast` (Kevin's and Daniel's `[x, z]`), `orbit` and `shot`.
   2. Copy `sets/placeholder.roblox.json` to `sets/<name>.roblox.json` and set `"set": "<name>"` and `"out": "../sheet/sets/<name>.mp4"`. Keep `"scene": "../setsheet.scene.js"` and `"hold": 4.6` (9 s).
   3. Stills while building: `python3 assets/build.py assets/sets/<name>.roblox.json --snap 0.5,3,7` (two orbit views, then the episode framing). Snapshots go to `sheet/sets/<name>.snaps/`.
   4. Render: `python3 assets/build.py assets/sets/<name>.roblox.json`. Output: `sheet/sets/<name>.mp4` and `sheet/sets/<name>.sheet.jpg`. Commit both.
   5. Run the tests (`test_build.py` checks each `sets/*.roblox.json` names its own file and output).
+- Every `sets/*.js` shares one page with all the others and with every episode, so a Set file declares nothing at the top level: keep helpers inside `make` (or as fields of `SETS.<name>`). A top-level `const` clashing with another Set's, or a throw at load, breaks every build.
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 

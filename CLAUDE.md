@@ -36,7 +36,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Production plan
 1. **Reusable assets first**, built with `/animation-skills:roblox`:
-   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the one shared source (ADR 0001). Character sheet: `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
+   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the shared source (ADR 0001; Sets and Props sit beside it in `assets/sets/`, ADR 0002). Character sheet: `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
    - See `assets/CLAUDE.md` for usage and known rough edges.
 2. Each episode builds its own props and sets. Episode-only items stay in the episode until a second video reuses them.
 3. Then scripts and videos, one per tip.
@@ -113,7 +113,7 @@ ulpt/
     │   └── out/               # renders and audio
     └── 02-.../
 ```
-- Rigs and shared props live in `assets/rigs.js` (ULPT CHARACTERS part), never in an episode. Episodes hold only their scene; `assets/build.py` pastes the shared source in at build time, so every build uses the current Rigs. Episode-only props and Bits stay in the episode's scene until a second video reuses them, then move to `rigs.js`.
+- Rigs live in `assets/rigs.js` (ULPT CHARACTERS part) and shared Sets and Props in `assets/sets/<name>.js` (ADR 0002), never in an episode. Episodes hold only their scene; `assets/build.py` pastes the shared source in at build time, so every build uses the current Rigs. Episode-only props and Bits stay in the episode's scene until a second video reuses them, then move to `rigs.js` (a Bit) or `assets/sets/` (a Prop or Set).
 - Each episode: CLAUDE.md = stable context, script.md = the deliverable that gets revised.
 - Subfolder CLAUDE.md files load lazily when launched from the root. Launch Claude Code from the episode folder (or `assets/` for rig work) so both it and the root file load at startup.
 

@@ -12,3 +12,5 @@ The roblox build reads a single HTML file and can't load a second file of ours, 
 The shared source also holds our own frozen copy of the skill's STYLE KIT (taken from roblox skill v1.2.0), so a skill update can't silently reshape the characters. Taking a kit update is a deliberate step: diff it, then re-render the character sheet. The frozen copy is never edited: fixes to kit problems are overrides in our own layer, so the copy always matches the skill and an upgrade stays a straight swap.
 
 Re-rendering an old episode picks up every rig change made since it was finished. We accept that because finished episodes are kept as rendered mp4s and rarely rebuilt.
+
+Amended by ADR 0002: Sets and Props live beside `rigs.js` in `assets/sets/`, one file each, and the wrapper pastes them in too.

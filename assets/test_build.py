@@ -83,6 +83,7 @@ class SetSpecs(unittest.TestCase):
         self.assertTrue(SET_SPECS)
         for spec_path in SET_SPECS:
             spec, name = json.loads(spec_path.read_text(encoding='utf-8')), spec_path.name.removesuffix('.roblox.json')
+            self.assertTrue(name.isidentifier(), f'{name}: Set names are JS identifiers, e.g. parking_lot')
             self.assertEqual(spec['set'], name, spec_path.name)
             self.assertEqual(spec['scene'], '../setsheet.scene.js', spec_path.name)
             self.assertEqual(spec['out'], f'../sheet/sets/{name}.mp4', spec_path.name)
