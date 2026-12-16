@@ -537,13 +537,27 @@ const onScreen = (camera, x, y, z) => { const v = new THREE.Vector3(x, y, z).pro
 // ##################################################################################################
 // #  ULPT CHARACTERS   Our layer: Rigs, Signature items, series faces. Edit only here, in assets.  #
 // ##################################################################################################
-// faces from the series bible. Kevin: deadpan smug panicked frozen. Daniel: smirk
+// faces from the series bible. Kevin: deadpan smug panicked frozen angry squint. Daniel: smirk annoyed
 Object.assign(FACES, {
   deadpan: { eyes: 'dot', brow: 0, lift: -10, mouth: 'line' },
   smug: { eyes: 'closed', brow: 10, lift: -6, mouth: 'side', look: [14, 0] },
-  panicked: { eyes: 'wide', brow: -24, lift: 22, mouth: 'YELL' },
+  panicked: { eyes: 'wide', brow: -20, lift: 26, mouth: 'teeth', look: [-18, 0] },   // a clenched grimace glancing away; the kit's scared yells
   frozen: { eyes: 'wide', brow: 0, lift: 16, mouth: 'line' },
+  angry: { eyes: 'dot', brow: 32, lift: -18, mouth: 'teeth' },
+  squint: { eyes: 'squint', brow: 18, lift: -20, mouth: 'line' },
   smirk: { eyes: 'dot', brow: 14, lift: -4, mouth: 'side', look: [12, 0] },
+  annoyed: { eyes: 'dot', brow: 22, lift: -8, mouth: 'wavy', look: [-24, 6] },
+});
+// eyes 'squint': two narrow slits. The kit draws no eyes for a type it doesn't know, so they're painted onto its texture here
+const kitFaceTexture = faceTexture;
+faceTexture = (name, o = {}) => once('u' + name + JSON.stringify(o), () => {
+  const t = kitFaceTexture(name, o), f = FACES[name];
+  if (f.eyes !== 'squint') return t;
+  const g = t.image.getContext('2d'), L = f.look || [0, 0];
+  g.translate(320, 176); g.scale(1.1, 1.1); g.translate(-320, -176);   // the kit's face transform
+  g.strokeStyle = INK; g.lineWidth = 16; g.lineCap = 'round';
+  for (const s of [-1, 1]) { const x = 320 + s * 104 + L[0], y = 152 + L[1]; g.beginPath(); g.moveTo(x - 34, y + s * 4); g.lineTo(x + 34, y - s * 4); g.stroke(); }
+  t.needsUpdate = true; return t;
 });
 const BLACK_HAIR = '#1c1a1d';
 
