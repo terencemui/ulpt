@@ -29,11 +29,11 @@ def check_kit(rigs_text):
     kit = html[html.index(KIT_START):html.index(KIT_END)]
     if LAYER_START not in rigs_text or rigs_text[:rigs_text.index(LAYER_START)] != kit:
         sys.exit(f'the frozen STYLE KIT in rigs.js no longer matches the roblox skill v{version} kit. '
-                 'Never edit it: undo the change and put the fix in the overrides part of our layer.')
+                 'Never edit it: undo the change and put the fix in our layer (ULPT CHARACTERS) as an override.')
 
 
 def assemble(spec_path, rigs=RIGS):
-    """writes <spec folder>/.work/ulpt/<spec stem>.html and returns its path"""
+    """writes <spec folder>/.work/ulpt/<spec name minus .json>.html and returns its path"""
     spec_path = Path(spec_path).resolve()
     spec = json.loads(spec_path.read_text(encoding='utf-8'))
     if not spec.get('scene'):
@@ -46,7 +46,7 @@ def assemble(spec_path, rigs=RIGS):
     shell = SHELL.read_text(encoding='utf-8')
     assert shell.count(RIGS_SLOT) == 1 and shell.count(SCENE_SLOT) == 1, 'shell.html slots'
     page = shell.replace(RIGS_SLOT, rigs_text).replace(SCENE_SLOT, scene)
-    out = spec_path.parent / '.work' / 'ulpt' / (spec_path.name.split('.')[0] + '.html')
+    out = spec_path.parent / '.work' / 'ulpt' / (spec_path.stem + '.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding='utf-8')
     return out

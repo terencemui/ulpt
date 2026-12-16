@@ -36,7 +36,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Production plan
 1. **Reusable assets first**, built with `/animation-skills:roblox`:
-   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the one shared source (ADR 0001). Preview: the character sheet, `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
+   - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the one shared source (ADR 0001). Character sheet: `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
    - See `assets/CLAUDE.md` for usage and known rough edges.
 2. Each episode builds its own props and sets. Episode-only items stay in the episode until a second video reuses them.
 3. Then scripts and videos, one per tip.
@@ -101,7 +101,7 @@ ulpt/
 │   ├── build.py           # build wrapper (shell + rigs.js + scene -> skill build); test_build.py tests it
 │   ├── sheet.scene.js     # character-sheet scene
 │   ├── sheet.roblox.json  # spec for the character sheet
-│   └── sheet/             # character-sheet preview (mp4 + contact sheet)
+│   └── sheet/             # character sheet render (mp4 + contact sheet)
 └── episodes/
     ├── 01-airplane-mode/
     │   ├── CLAUDE.md          # episode context (ULPT, notes, open questions)

@@ -1,8 +1,6 @@
 """Tests for the ULPT build wrapper (assets/build.py). Run from the repo root:
-    python3 -m unittest assets/test_build.py            # assembly + guard (fast)
-    ULPT_SMOKE=1 python3 -m unittest assets/test_build.py   # also the --snap smoke build (~1 min)
+    python3 -m unittest assets/test_build.py   # assembly, guard, and the --snap smoke build (a few seconds)
 """
-import os
 import shutil
 import subprocess
 import sys
@@ -66,7 +64,6 @@ class Guard(unittest.TestCase):
             self.assertIn('"scene"', str(e.exception))
 
 
-@unittest.skipUnless(os.environ.get('ULPT_SMOKE'), 'set ULPT_SMOKE=1 to run the smoke build')
 class Smoke(unittest.TestCase):
     def test_sheet_snaps_through_the_wrapper(self):
         snaps = HERE / 'sheet' / 'kevin-daniel.snaps'

@@ -10,7 +10,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - An episode holds only its scene script and spec, e.g. `scene/scene.js` and `scene/ep.roblox.json` with `{"scene": "scene.js", "hold": 35, "out": "../out/ep.mp4"}`. Build it with `python3 <repo>/assets/build.py ep.roblox.json`.
 - Character sheet: `sheet.scene.js` + `sheet.roblox.json`. Rebuild from this folder with `python3 build.py sheet.roblox.json` (add `--snap 0.3,2.9,3.5` for stills). The output goes to `sheet/`. A Rig change counts as done only once the user approves the re-rendered sheet.
 - The assembled page and the skill's build cache go under the spec folder's `.work/ulpt/` (git-ignored, deletable). Snapshots go to `<out>.snaps/` (git-ignored).
-- Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly and kit guard). Add `ULPT_SMOKE=1` for the `--snap` smoke build (a few seconds).
+- Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard and a `--snap` smoke build of the sheet; a few seconds).
 - Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it.
 
 ## Rigs
