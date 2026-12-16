@@ -547,9 +547,19 @@ Object.assign(FACES, {
 });
 const BLACK_HAIR = '#1c1a1d';
 
+// ------------------------------------------------------------ Grips: K.gripL and K.gripR, one hold point in each fist, on every Rig.
+// They ride the forearm, so a held item follows every Pose. Same orientation on both hands of both Rigs:
+// an item's +y points out of the front of the fist, so it stands upright when the forearm points forwards (arm [10, 8, 80]).
+function addGrips(K) {
+  for (const S of ['L', 'R']) { K['grip' + S] = group(K['elbow' + S], 0, -.95, 0); K['grip' + S].rotation.x = 90 * D; }
+  return K;
+}
+// hold(K.gripR, phone): puts an item in a Grip, dropping whatever was there (one per Grip). hold(grip, null) empties it. Returns the item
+function hold(grip, item) { grip.clear(); if (item) grip.add(item); return item; }
+
 // Kevin: faded sage green hoodie, free conference lanyard, short black hair, plain sneakers
 function makeKevin() {
-  const K = makeKid({ skin: '#e9c09a', shirt: '#8fa58c', hoodie: true, string: '#d9d9d6', pants: '#4b5670', shoes: '#ebe7de', sole: '#cdc8bd', hair: ['short', BLACK_HAIR], face: { brow: BLACK_HAIR } });
+  const K = addGrips(makeKid({ skin: '#e9c09a', shirt: '#8fa58c', hoodie: true, string: '#d9d9d6', pants: '#4b5670', shoes: '#ebe7de', sole: '#cdc8bd', hair: ['short', BLACK_HAIR], face: { brow: BLACK_HAIR } }));
   // lanyard: two straps from the collar to a badge on the chest
   for (const x of [-1, 1]) add(K.trunk, block(.09, .82, .03, { r: .012 }), '#2f7de1', x * .33, 1.6, .55, 0, 0, -x * 26);
   add(K.trunk, block(.44, .58, .04, { r: .04 }), '#ffffff', 0, .99, .57);
@@ -560,15 +570,15 @@ function makeKevin() {
 
 // Daniel: tight athletic shirt, broad shoulders, sunglasses on his head, protein shaker in his right hand
 function makeDaniel() {
-  const K = makeKid({ skin: '#ddb08a', shirt: '#e8384f', pants: '#24262c', shoes: '#1f2026', sole: '#c8ff3d', hair: ['spiky', BLACK_HAIR], face: { brow: BLACK_HAIR } });
+  const K = addGrips(makeKid({ skin: '#ddb08a', shirt: '#e8384f', pants: '#24262c', shoes: '#1f2026', sole: '#c8ff3d', hair: ['spiky', BLACK_HAIR], face: { brow: BLACK_HAIR } }));
   K.trunk.children[0].scale.set(1.1, 1, 1.06); K.trunk.children[1].scale.x = 1.1;            // torso and collar
   for (const a of [K.armL, K.armR]) { a.position.x *= 1.1; a.scale.setScalar(1.08); }
   // sunglasses pushed up on the head
   const sg = group(K.head, 0, .74, .66); sg.rotation.x = -24 * D;
   for (const x of [-1, 1]) { add(sg, block(.46, .3, .07, { r: .12 }), '#15171c', x * .27, 0, 0); add(sg, block(.05, .05, .7, { r: .02 }), '#15171c', x * .52, .05, -.33); }
   add(sg, block(.14, .05, .05, { r: .02 }), '#15171c', 0, .08, 0);
-  // protein shaker in the right fist, upright when the forearm points forwards (armR [10, 8, 80]). K.shaker.visible = false to put it away
-  K.shaker = group(K.elbowR, 0, -.95, 0); K.shaker.rotation.x = 90 * D;
+  // protein shaker on the right Grip, upright when the forearm points forwards (armR [10, 8, 80]). K.shaker.visible = false to put it away
+  K.shaker = hold(K.gripR, new THREE.Group());
   add(K.shaker, tube(.27, .95, { top: .3 }), '#24262c', 0, 0, 0);
   add(K.shaker, tube(.31, .2), '#c8ff3d', 0, .57, 0); add(K.shaker, tube(.09, .14), '#c8ff3d', 0, .74, 0);
   return K;
