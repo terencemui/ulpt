@@ -8,7 +8,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - `shell.html` is the shared page shell (head, canvas, the `__SPEC__`/`__DURATION__` placeholders). Episodes don't copy it.
 - `build.py` is the build wrapper. It pastes `rigs.js` and the spec's scene into the shell, then runs the skill's own `build.py` on it. Same flags and spec fields (`--snap`, `hold`, `out`, captions), plus `"scene"`: the scene script, relative to the spec. Don't set `"template"`.
 - An episode holds only its scene script and spec, e.g. `scene/scene.js` and `scene/ep.roblox.json` with `{"scene": "scene.js", "hold": 35, "out": "../out/ep.mp4"}`. Build it with `python3 <repo>/assets/build.py ep.roblox.json`.
-- Character sheet: `sheet.scene.js` + `sheet.roblox.json`. Rebuild from this folder with `python3 build.py sheet.roblox.json` (add `--snap 0.3,2.9,3.5` for stills). The output goes to `sheet/`. A Rig change counts as done only once the user approves the re-rendered sheet.
+- Character sheet: `sheet.scene.js` + `sheet.roblox.json`. Rebuild from this folder with `python3 build.py sheet.roblox.json` (add `--snap 0.3,2.9,5.2,6.8` for stills; from 4.4 s each Rig holds a test block in each Grip while pointing, then jogging). The output goes to `sheet/`. A Rig change counts as done only once the user approves the re-rendered sheet.
 - The assembled page and the skill's build cache go under the spec folder's `.work/ulpt/` (git-ignored, deletable). Snapshots go to `<out>.snaps/` (git-ignored).
 - Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard and a `--snap` smoke build of the sheet; a few seconds).
 - Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it.
@@ -16,7 +16,8 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
 - Kevin: faded sage green hoodie (`#8fa58c`), blue lanyard and badge, short black hair, plain off-white sneakers.
-- Daniel: red athletic tee, widened torso and arms, spiky hair, sunglasses up on his head, black and neon sneakers. `daniel.shaker` is a group in his right fist. It stands upright when the forearm points forwards (`armR: [10, 8, 80]`). Hide it with `daniel.shaker.visible = false`.
+- Daniel: red athletic tee, widened torso and arms, spiky hair, sunglasses up on his head, black and neon sneakers. `daniel.shaker` sits on his right Grip. It stands upright when the forearm points forwards (`armR: [10, 8, 80]`). Hide it with `daniel.shaker.visible = false`.
+- Grips: every Rig has `K.gripL` and `K.gripR`, one in each fist, riding the forearm through every Pose. Put an item in one with `hold(K.gripR, phone)` (it drops whatever was there; `hold(grip, null)` empties it). Same orientation on every hand: the item's +y points out of the front of the fist, so it stands upright when the forearm points forwards. Two-handed holds are up to the scene. `hold` clears everything on the Grip, so putting something in Daniel's right hand drops the shaker; put it back with `hold(daniel.gripR, daniel.shaker)` (`visible` alone won't). Daniel's arms are scaled 1.08, so a held item looks 8% bigger on him.
 - Faces added to `FACES`: `deadpan`, `smug`, `panicked`, `frozen` (Kevin) and `smirk` (Daniel). Every kit face still works.
 
 ## Known rough edges
