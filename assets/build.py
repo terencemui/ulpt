@@ -4,6 +4,7 @@
     python3 assets/build.py <spec.json> [--snap 1.5,3.2]
 
 The spec is a normal roblox spec (hold, out, captions...) plus "scene": the scene script, relative to the spec.
+The page gets rigs.js, then every sets/*.js (Sets and Props, ADR 0002), then the scene.
 The assembled page and the skill's build cache go under <spec folder>/.work/ulpt/ (git-ignored). See ADR 0001.
 """
 import json
@@ -14,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # The frozen STYLE KIT in rigs.js must match this skill version's kit exactly. A kit upgrade changes both.
 SKILL_DIR = Path.home() / '.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox'
-SHELL, RIGS = HERE / 'shell.html', HERE / 'rigs.js'
+SHELL, RIGS, SETS_DIR = HERE / 'shell.html', HERE / 'rigs.js', HERE / 'sets'
 BANNER = '// ' + '#' * 98 + '\n'
 KIT_START, KIT_END = BANNER + '// #  STYLE KIT', BANNER + '// #  SCENE'
 LAYER_START = BANNER + '// #  ULPT CHARACTERS'
@@ -42,10 +43,12 @@ def assemble(spec_path, rigs=RIGS):
         sys.exit(f'{spec_path.name}: drop "template"; build.py assembles the page itself')
     rigs_text = Path(rigs).read_text(encoding='utf-8')
     check_kit(rigs_text)
+    # one file per Set or Prop (ADR 0002), so parallel branches each add a file and never touch the same lines
+    sets = ''.join(f.read_text(encoding='utf-8') for f in sorted(SETS_DIR.glob('*.js')))
     scene = (spec_path.parent / spec['scene']).read_text(encoding='utf-8')
     shell = SHELL.read_text(encoding='utf-8')
     assert shell.count(RIGS_SLOT) == 1 and shell.count(SCENE_SLOT) == 1, 'shell.html slots'
-    page = shell.replace(RIGS_SLOT, rigs_text).replace(SCENE_SLOT, scene)
+    page = shell.replace(RIGS_SLOT, rigs_text + sets).replace(SCENE_SLOT, scene)
     out = spec_path.parent / '.work' / 'ulpt' / (spec_path.stem + '.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding='utf-8')

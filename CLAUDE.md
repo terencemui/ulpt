@@ -101,7 +101,9 @@ ulpt/
 │   ├── build.py           # build wrapper (shell + rigs.js + scene -> skill build); test_build.py tests it
 │   ├── sheet.scene.js     # character-sheet scene
 │   ├── sheet.roblox.json  # spec for the character sheet
-│   └── sheet/             # character sheet render (mp4 + contact sheet)
+│   ├── setsheet.scene.js  # Set sheet scene (one Set or Prop, picked by the spec's "set")
+│   ├── sets/              # one Set or Prop per file (<name>.js) + its Set sheet spec (<name>.roblox.json), ADR 0002
+│   └── sheet/             # character sheet render (mp4 + contact sheet); Set sheets in sheet/sets/
 └── episodes/
     ├── 01-airplane-mode/
     │   ├── CLAUDE.md          # episode context (ULPT, notes, open questions)

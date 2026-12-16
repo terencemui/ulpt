@@ -6,12 +6,24 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Never edit the STYLE KIT part. Fixes to kit problems go in the marked **KIT OVERRIDES** part of our layer (re-check each one after a kit upgrade). `build.py` stops the build if the frozen copy no longer matches the skill's kit.
 - Taking a kit update is deliberate: diff the new skill kit against the frozen copy, swap it in, bump the version in `SKILL_DIR` in `build.py`, then re-render and approve the character sheet.
 - `shell.html` is the shared page shell (head, canvas, the `__SPEC__`/`__DURATION__` placeholders). Episodes don't copy it.
-- `build.py` is the build wrapper. It pastes `rigs.js` and the spec's scene into the shell, then runs the skill's own `build.py` on it. Same flags and spec fields (`--snap`, `hold`, `out`, captions), plus `"scene"`: the scene script, relative to the spec. Don't set `"template"`.
+- `build.py` is the build wrapper. It pastes `rigs.js`, every `sets/*.js` and the spec's scene into the shell, then runs the skill's own `build.py` on it. Same flags and spec fields (`--snap`, `hold`, `out`, captions), plus `"scene"`: the scene script, relative to the spec. Don't set `"template"`.
 - An episode holds only its scene script and spec, e.g. `scene/scene.js` and `scene/ep.roblox.json` with `{"scene": "scene.js", "hold": 35, "out": "../out/ep.mp4"}`. Build it with `python3 <repo>/assets/build.py ep.roblox.json`.
 - Character sheet: `sheet.scene.js` + `sheet.roblox.json`. Rebuild from this folder with `python3 build.py sheet.roblox.json` (add `--snap 0.3,2.9,3.45,5.3,6.4,7.6,9.0,10.6` for stills: faces, 3/4, profile, back-to-3/4 hold, Kevin's then Daniel's profile close-up, then from 8.2 s each Rig holds a test block in each Grip while pointing, then jogging). The output goes to `sheet/`. A Rig change counts as done only once the user approves the re-rendered sheet.
 - The assembled page and the skill's build cache go under the spec folder's `.work/ulpt/` (git-ignored, deletable). Snapshots go to `<out>.snaps/` (git-ignored).
-- Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard and a `--snap` smoke build of the sheet; a few seconds).
-- Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it.
+- Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard, Set specs, and `--snap` smoke builds of the Character sheet and the placeholder Set sheet; about 10 s).
+- Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it. Exception (ADR 0002): the Sets and Props of T06–T14 are built ahead into `sets/`.
+
+## Sets and the Set sheet
+- Each Set or Prop is one file, `sets/<name>.js`, that registers `SETS.<name> = { make(scene), ... }`. `build.py` pastes every `sets/*.js` in after `rigs.js`, so every episode can call `SETS.<name>.make(scene)`. A Set file only registers; it builds nothing until `make` is called.
+- Set sheet: `setsheet.scene.js` shows one Set or Prop, picked by the spec's `"set"`: a slow orbit for 6 s, then the 9:16 episode framing to the end, with Kevin (deadpan) and Daniel (smirk) standing in it for scale. The skill prints `note: ignoring unknown spec fields: set`; that's expected, the field still reaches the page.
+- Add a Set or Prop (only new files, so parallel branches merge cleanly; don't edit another Set's files or `setsheet.scene.js`):
+  1. Copy `sets/placeholder.js` to `sets/<name>.js`, rename `SETS.placeholder` to `SETS.<name>` and write `make(scene)`. The other fields are optional framing for the sheet (commented in the placeholder): `prop: true` gives a Prop a plain floor and a full orbit; `stage` (makeStage options), `cast` (Kevin's and Daniel's `[x, z]`), `orbit` and `shot`.
+  2. Copy `sets/placeholder.roblox.json` to `sets/<name>.roblox.json` and set `"set": "<name>"` and `"out": "../sheet/sets/<name>.mp4"`. Keep `"scene": "../setsheet.scene.js"` and `"hold": 4.6` (9 s).
+  3. Stills while building: `python3 assets/build.py assets/sets/<name>.roblox.json --snap 0.5,3,7` (two orbit views, then the episode framing). Snapshots go to `sheet/sets/<name>.snaps/`.
+  4. Render: `python3 assets/build.py assets/sets/<name>.roblox.json`. Output: `sheet/sets/<name>.mp4` and `sheet/sets/<name>.sheet.jpg`. Commit both.
+  5. Run the tests (`test_build.py` checks each `sets/*.roblox.json` names its own file and output).
+- A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
+- `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
