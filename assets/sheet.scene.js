@@ -2,7 +2,9 @@
 const stage = makeStage({ sky: '#bfe3ff' }), { scene, camera } = stage;
 const ground = add(scene, shaded(new THREE.CircleGeometry(30, 48)), '#eee6d6', 0, 0, 0, -90); ground.castShadow = false;
 const kevin = makeKevin(), daniel = makeDaniel(); scene.add(kevin.root, daniel.root);
-const CAST = [{ K: kevin, x: -2.2, faces: ['deadpan', 'smug', 'panicked', 'frozen'], s: 0 }, { K: daniel, x: 2.0, faces: ['smirk', 'smirk', 'smirk', 'smirk'], s: 1.7 }];
+// every series face: 0.4 s each from the front, then the last two again in the 3/4 hold (see faceStep)
+const CAST = [{ K: kevin, x: -2.2, faces: ['deadpan', 'smug', 'panicked', 'frozen', 'angry', 'squint'], s: 0 }, { K: daniel, x: 2.0, faces: ['smirk', 'annoyed', 'smirk', 'annoyed', 'smirk', 'annoyed'], s: 1.7 }];
+const faceStep = (t) => t >= 4.8 && t < 5.3 ? 4 : Math.min(5, Math.floor(t / .4));
 const CLOSE = { t0: 5.8, each: 1.2 };   // profile close-ups: Kevin, then Daniel. then the Grips segment (3.2 s). Sheet length = 4.4 + the spec's hold
 const names = [caption('KEVIN', { t0: 0, t1: CLOSE.t0, x: 300, y: 1500, size: 84 }), caption('DANIEL', { t0: 0, t1: CLOSE.t0, x: 770, y: 1500, size: 84 })];
 const yawAt = (t) => track(t, [[0, 0], [2.4, 0], [2.7, 35], [3.0, 35], [3.3, 90], [3.6, 90], [3.95, 180], [4.4, 180], [4.8, 325], [CLOSE.t0, 325]]);
@@ -33,7 +35,7 @@ function gripsAt(t) {
 function renderAt(t) {
   if (t >= GRIP_T) return gripsAt(t);
   hold(daniel.gripL, null); hold(daniel.gripR, daniel.shaker); hold(kevin.gripL, null); hold(kevin.gripR, null);
-  const step = Math.min(3, Math.floor(t / .6)), close = placeCamera(t);
+  const step = faceStep(t), close = placeCamera(t);
   for (const c of CAST) {
     const p = POSES.stand(t, c.s);
     if (c.K === daniel) p.armR = [10, 8, 80];                     // shaker up in front of him

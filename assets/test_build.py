@@ -1,6 +1,7 @@
 """Tests for the ULPT build wrapper (assets/build.py). Run from the repo root:
     python3 -m unittest assets/test_build.py   # assembly, guard, and the --snap smoke build (a few seconds)
 """
+import re
 import shutil
 import subprocess
 import sys
@@ -62,6 +63,20 @@ class Guard(unittest.TestCase):
             with self.assertRaises(SystemExit) as e:
                 build.assemble(spec)
             self.assertIn('"scene"', str(e.exception))
+
+
+class Faces(unittest.TestCase):
+    def face(self, name):
+        m = re.search(r'^\s*' + name + r': (\{.*?\})', build.RIGS.read_text(encoding='utf-8'), re.M)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_series_faces_defined(self):
+        for name in ('deadpan', 'smug', 'panicked', 'frozen', 'angry', 'squint', 'smirk', 'annoyed'):
+            self.face(name)
+
+    def test_panicked_is_not_scared(self):
+        self.assertNotEqual(self.face('panicked'), self.face('scared'))
 
 
 class Smoke(unittest.TestCase):
