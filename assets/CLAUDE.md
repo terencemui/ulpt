@@ -25,6 +25,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Every `sets/*.js` shares one page with all the others and with every episode, so a Set file declares nothing at the top level: keep helpers inside `make` (or as fields of `SETS.<name>`). A top-level `const` clashing with another Set's, or a throw at load, breaks every build.
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
+- `supermarket` (T09): an aisle, a wire cart (`SETS.supermarket.cart()`, push with `CART_REACH` + `PUSH_ARMS`) and a free-sample stand (`sample()` is the cup Prop). See the top of `sets/supermarket.js`.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
