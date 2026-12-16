@@ -607,3 +607,7 @@ function makeDaniel() {
   add(K.shaker, tube(.31, .2), '#c8ff3d', 0, .57, 0); add(K.shaker, tube(.09, .14), '#c8ff3d', 0, .74, 0);
   return K;
 }
+
+// ------------------------------------------------------------ Sets and Props: each one lives in its own assets/sets/<name>.js, which build.py
+// pastes in right after this file, and registers itself as SETS.<name> (ADR 0002). Fields: see assets/sets/placeholder.js
+const SETS = {};
