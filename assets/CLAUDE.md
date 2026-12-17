@@ -26,6 +26,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 - `apartment` (T08): Kevin's apartment, the kit's room made smaller and sparse: worn couch (left), cheap desk with laptop and chair (right), one window, cardboard-box side table. Couch seat y 1.6 at x -4.4; desk top y 2.36 at x 4.8; back wall z -9.
+- `store_counter` (T10): a returns desk: teal counter (top y 3.1, z -3.4) with a register, card reader, bell and a returned box; RETURNS and "NO RECEIPT? NO RETURN." signs on the back wall (z -9). Grip Props on their own: `hold(K.gripR, SETS.store_counter.makeReceipt())`, `hold(K.gripL, SETS.store_counter.makeCash())`, printed on both faces. Its sheet uses the optional `sheet(t, { kevin, daniel, camera })` hook in `setsheet.scene.js` to put them in Grips.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
