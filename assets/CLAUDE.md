@@ -26,7 +26,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 - Optional `sheet(t, { kevin, daniel, camera })` on a Set: called each frame after the sheet's own posing and camera, so a Set can sit the cast or show extra framings (lengthen its spec's `hold` to fit).
-- `kevins_car` (T07): Kevin's beat-up car on a street. `SETS.kevins_car.car(parent)` builds just the car (`{ root, wheel, phoneSpot }`), `drive(t)` seats a Rig at the wheel (add its root to `car.root`), `frame(camera, car, 'windshield' | 'side')` sets the 9:16 framings. Sheet: orbit, windshield from 6 s, side window from 9.5 s (13.5 s).
+- `kevins_car` (T07): Kevin's beat-up car (a Prop), shown on a street. `SETS.kevins_car.car(parent)` builds just the car (`{ root, wheel, phoneSpot }`), `drive(t)` seats a Rig at the wheel (add its root to `car.root`), `frame(camera, car, 'windshield' | 'side')` sets the 9:16 framings. Sheet: orbit, windshield from 6 s, side window from 9.5 s, phone in Kevin's hand from 11.5 s (13.5 s).
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
