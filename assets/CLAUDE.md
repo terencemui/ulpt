@@ -27,6 +27,9 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 - `apartment` (T08): Kevin's apartment, the kit's room made smaller and sparse: worn couch (left), cheap desk with laptop and chair (right), one window, cardboard-box side table. Couch seat y 1.6 at x -4.4; desk top y 2.36 at x 4.8; back wall z -9.
 - `phone` (Prop): `hold(K.gripR, SETS.phone.makePhone('incoming'))`, then `phone.setScreen(name)`; names in `SETS.phone.SCREENS`. The screen faces the holder; turn it to camera with `phone.rotation.y = Math.PI`. Its `make` is only the sheet's showcase.
+- Optional `sheet(t, { kevin, daniel, camera })` on a Set: called each frame after the sheet's own posing and camera, so a Set can sit the cast or show extra framings (lengthen its spec's `hold` to fit).
+- `kevins_car` (T07): Kevin's beat-up car (a Prop), shown on a street. `SETS.kevins_car.car(parent)` builds just the car (`{ root, wheel, phoneSpot }`), `drive(t)` seats a Rig at the wheel (add its root to `car.root`), `frame(camera, car, 'windshield' | 'side')` sets the 9:16 framings. Sheet: orbit, windshield from 6 s, side window from 9.5 s, phone in Kevin's hand from 11.5 s (13.5 s).
+- `store_counter` (T10): a returns desk: teal counter (top y 3.1, z -3.4) with a register, card reader, bell and a returned box; RETURNS and "NO RECEIPT? NO RETURN." signs on the back wall (z -9). Grip Props on their own: `hold(K.gripR, SETS.store_counter.makeReceipt())`, `hold(K.gripL, SETS.store_counter.makeCash())`, printed on both faces. Its `sheet` hook puts them in Grips.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
