@@ -26,6 +26,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 - `apartment` (T08): Kevin's apartment, the kit's room made smaller and sparse: worn couch (left), cheap desk with laptop and chair (right), one window, cardboard-box side table. Couch seat y 1.6 at x -4.4; desk top y 2.36 at x 4.8; back wall z -9.
+- `phone` (Prop): `hold(K.gripR, SETS.phone.makePhone('incoming'))`, then `phone.setScreen(name)`; names in `SETS.phone.SCREENS`. The screen faces the holder; turn it to camera with `phone.rotation.y = Math.PI`. Its `make` is only the sheet's showcase.
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
