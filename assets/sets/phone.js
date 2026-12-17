@@ -1,5 +1,6 @@
 // Phone Prop (T06): a plain generic phone for a Grip, with screens a scene switches by name. No emoji, no real app branding.
 //   const phone = hold(kevin.gripR, SETS.phone.makePhone('incoming'));   phone.setScreen('call_failed');
+// Screen copy is fixed (caller UNKNOWN, 47:00, 40 missed calls...). shortcut: no per-episode text, add a text option when a second episode needs other words.
 // The screen is on the phone's -z face, so it faces the holder when the forearm points forwards (it faces him in every Grip).
 // SETS.phone.SCREENS lists the names. make(scene) is the Set sheet's showcase (Kevin with it in hand, at his ear and at arm's length,
 // plus a board of every screen); episodes call makePhone. Tested holds: showing it to camera armR [24, 8, 62] + phone.rotation.y = 180°;
@@ -14,8 +15,8 @@ SETS.phone = {
     add(g, block(.2, .2, .03, { r: .05 }), '#3d414b', -.15, .4, d / 2 + .01);   // camera bump on the back
     const scr = add(g, once('phone-glass', () => new THREE.PlaneGeometry(w - .07, h - .08)), P.screen(screen), 0, 0, -d / 2 - .006, 0, 180, 0);
     scr.castShadow = false;
-    g.setScreen = (name) => { scr.material = P.screen(name); g.screenName = name; return g; };
-    g.screenName = screen; return g;
+    g.setScreen = (name) => { scr.material = P.screen(name); return g; };
+    return g;
   },
 
   // the material for one screen, painted once and shared by every phone
@@ -49,7 +50,6 @@ SETS.phone = {
       c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.roundRect(W - 96, 28, 50, 24, 6); c.stroke(); rr(W - 92, 32, 30, 16, 3, col);
     };
     const avatar = (y, r = 92, col = '#8a93a6') => { circle(W / 2, y, r, col); circle(W / 2, y - r * .22, r * .36, '#dfe4ee'); c.save(); c.beginPath(); c.arc(W / 2, y, r, 0, TAU); c.clip(); circle(W / 2, y + r * .82, r * .62, '#dfe4ee'); c.restore(); };
-    const card = (y, h, title, line, col = '#ffffff') => { rr(28, y, W - 56, h, 26, col); text(title, 56, y + 34, 24, '#6b7280', 700, 'left'); text(line, 56, y + h - 40, 36, '#1d2230', 800, 'left'); };
     const tiles = (y0) => { const cols = ['#ff8a4c', '#4ca6ff', '#5ccf7a', '#b07cff', '#ffcf4c', '#ff6b8a', '#4cd6c9', '#8a93a6']; for (let i = 0; i < 16; i++) rr(44 + (i % 4) * 102, y0 + Math.floor(i / 4) * 116, 82, 82, 22, cols[i % 8]); };
 
     switch (name) {
@@ -78,7 +78,7 @@ SETS.phone = {
       case 'missed_calls':
         bg('#4a5a88', '#1f2740'); status(); text('12:47', W / 2, 165, 120, '#ffffff', 300); text('TUESDAY', W / 2, 250, 30, '#d7def0', 700);
         rr(28, 300, W - 56, 170, 30, '#ef4444'); text('40', W / 2, 365, 84); text('MISSED CALLS', W / 2, 430, 36, '#ffffff', 800);
-        for (let i = 0; i < 4; i++) card(495 + i * 104, 92 + 0, '', '', `rgba(255,255,255,${.92 - i * .14})`);
+        for (let i = 0; i < 4; i++) rr(28, 495 + i * 104, W - 56, 92, 26, `rgba(255,255,255,${.92 - i * .14})`);
         for (let i = 0; i < 4; i++) { text('MISSED CALL', 56, 541 + i * 104, 32, '#1d2230', 800, 'left'); text(['NOW', '1M', '2M', '3M'][i], W - 56, 541 + i * 104, 24, '#6b7280', 700, 'right'); } break;
       case 'notification':
         bg('#6fa8dc', '#3c6e9e'); status(); tiles(330);
