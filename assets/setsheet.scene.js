@@ -17,6 +17,7 @@ function renderAt(t) {
     const a = lerp(-O.arc, O.arc, smooth(0, ORBIT, t)) * D;
     camera.position.set(O.look[0] + O.dist * Math.sin(a), O.y, O.look[2] + O.dist * Math.cos(a)); camera.lookAt(...O.look);
   } else { camera.position.set(...shot.pos); camera.lookAt(...shot.look); }
+  SET.sheet?.(t, { kevin, daniel, camera });   // optional: a Set re-poses the cast or moves the camera for its own sheet
   camera.updateMatrixWorld(); stage.render(); title(t);
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
