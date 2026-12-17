@@ -44,17 +44,17 @@ SETS.office = {
     PROPS.cup(tb, 1.3, 2.36, .9);
     add(tb, block(.8, .04, 1.05, { r: .02, shade: 0 }), '#fff6a8', -1, 2.38, .7, 0, -10);
     // swivel chairs: two behind the table (the SEATS), one at each end
-    const chair = (x, z, yaw, col) => {
+    const chair = (x, z, yaw, col = '#2f7be0') => {
       const c = group(g, x, 0, z); c.rotation.y = yaw * D;
       add(c, block(1.9, .3, 1.8, { r: .14 }), col, 0, 1.35, 0);                     // seat, top at y 1.5
       add(c, block(1.8, 1.8, .3, { r: .14 }), col, 0, 2.55, -.85, -8);               // back
       add(c, tube(.12, 1.1), '#5b6270', 0, .7, 0);
       for (let k = 0; k < 5; k++) { const a = k * TAU / 5; add(c, block(.16, .12, .9, { r: .05 }), '#5b6270', Math.sin(a) * .45, .2, Math.cos(a) * .45, 0, a / D); add(c, ball(.12), '#3a3f4a', Math.sin(a) * .85, .12, Math.cos(a) * .85); }
     };
-    SETS.office.SEATS.forEach(([x, z]) => chair(x, z, 0, '#2f7be0'));
-    chair(-5.9, -3.6, 90, '#2f7be0'); chair(5.9, -3.6, -90, '#2f7be0');
+    SETS.office.SEATS.forEach(([x, z]) => chair(x, z, 0));
+    chair(-5.9, -3.6, 90); chair(5.9, -3.6, -90);
     // side table by the right wall: a bowl of free conference lanyards and a FREE tent card
-    const st = group(g, 8.4, 0, -7);
+    const st = group(g, 6.6, 0, -7.8);   // close enough to the table to show in the standing shot
     add(st, block(2.4, .2, 1.6, { r: .06 }), '#e3c08f', 0, 2.6, 0); for (const s of [-1, 1]) add(st, block(.2, 2.5, 1.4, { r: .05 }), grey, s * 1, 1.25, 0);
     add(st, tube(.6, .4, { top: .7 }), '#ffffff', -.4, 2.9, 0);
     ['#2f7be0', '#e0453a', '#22a06b', '#f6b73c'].forEach((col, i) => add(st, block(.9, .06, .14, { r: .03 }), col, -.4 + (i - 1.5) * .12, 3.12 + i * .03, (i % 2 - .5) * .2, 0, i * 40, 8));
