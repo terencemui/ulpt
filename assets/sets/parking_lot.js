@@ -56,13 +56,13 @@ SETS.parking_lot = {
       add(mall, block(9.6, 5.2, .3, { r: .05 }), '#a9dcf7', x, 3.2, .05);                         // window wall
       add(mall, block(2.4, 4.6, .3, { r: .05 }), '#5e88a8', x + 3, 2.6, .12);                    // door
       add(mall, block(10.4, .9, 2.2, { r: .2 }), col, x, 6.4, 1); add(mall, block(10.4, .35, 2.3, { r: .1 }), '#ffffff', x, 5.9, 1.05);   // awning
-      const t = new THREE.Mesh(new THREE.PlaneGeometry(7, 2), new THREE.MeshStandardMaterial({ roughness: .6, map: paint(256, 72, (c) => { c.fillStyle = col; c.fillRect(0, 0, 256, 72); chalk(c, word, 128, 14, 44, '#ffffff', i + 20); }) }));
-      t.position.set(x, 8.9, .08); mall.add(t);
+      const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(7, 2), new THREE.MeshStandardMaterial({ roughness: .6, map: paint(256, 72, (c) => { c.fillStyle = col; c.fillRect(0, 0, 256, 72); chalk(c, word, 128, 14, 44, '#ffffff', i + 20); }) }));
+      signMesh.position.set(x, 8.9, .08); mall.add(signMesh);
       add(mall, block(.5, 11, .6, { r: .1 }), '#e3d4bb', x + 6, 5.5, .1); }
     // a far skyline of plain pastel towers, and more trees, behind the mall
-    const sky = rng(14), tones = ['#a9c4e8', '#c4b5e6', '#9fd3d0', '#f2c9a0', '#b8d0f0'];
-    for (let x = -150; x <= 150; x += 11 + sky() * 6) { const h = 14 + sky() * 18, w = 8 + sky() * 7; add(scene, block(w, h, 8, { r: .2, shade: .08 }), tones[Math.floor(sky() * tones.length)], x, h / 2, -70 - sky() * 25).castShadow = false; }
-    for (let x = -120; x <= 120; x += 9) PROPS.tree(scene, x + sky() * 4, -38 - sky() * 6, 1.3 + sky() * .5, sky() > .5 ? '#58b947' : '#4aa83e');
+    const r = rng(14), tones = ['#a9c4e8', '#c4b5e6', '#9fd3d0', '#f2c9a0', '#b8d0f0'];
+    for (let x = -150; x <= 150; x += 11 + r() * 6) { const h = 14 + r() * 18, w = 8 + r() * 7; add(scene, block(w, h, 8, { r: .2, shade: .08 }), tones[Math.floor(r() * tones.length)], x, h / 2, -70 - r() * 25).castShadow = false; }
+    for (let x = -120; x <= 120; x += 9) PROPS.tree(scene, x + r() * 4, -38 - r() * 6, 1.3 + r() * .5, r() > .5 ? '#58b947' : '#4aa83e');
     for (const [x, y, z, s] of [[-10, 26, -45, 1.4], [14, 30, -50, 1.2], [-40, 34, -60, 1.6], [40, 28, -55, 1.3], [-70, 40, -80, 1.8], [75, 38, -75, 1.7], [0, 44, -90, 2]]) PROPS.cloud(scene, x, y, z, s);
     // a few more parked cars down the row
     for (const [c, x, ry] of [['#2fb3a5', -36, 0], ['#ffc23d', 36, 180], ['#6b8cff', 54, 0], ['#f5f6f8', -54, 180], ['#ff7a59', -72, 0], ['#7c8796', 72, 0]]) { const g = S.sedan(scene, c); g.position.set(x, 0, 0); g.rotation.y = ry * D; }
