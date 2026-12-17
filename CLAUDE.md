@@ -8,14 +8,14 @@ Animated short-form video series. Each video is a script explaining one "unethic
 - Comedic engine: **deadpan and serious**, plus **smug genius**. He delivers absurdly cheap schemes with total sincerity.
 - Frugality is his own quirk. It is not tied to his ethnicity. No ethnic stereotypes in design, voice, or jokes.
 - **Look:** faded sage green hoodie, free conference lanyard, short black hair, plain sneakers. Slightly worn but proud. Drives a beat-up car.
-- **Expressions:** smug, deadpan, panicked, frozen.
+- **Expressions:** smug, deadpan, panicked, frozen, angry, squint.
 - **Voice:** first-person deadpan narrator, in the style of a serious tutorial.
 
 ## Antagonist: Daniel
 - Also Asian. Kevin's rival and foil.
 - A gym-bro influencer: tight athletic shirt, sunglasses on his head, protein shaker. The flashy opposite of Kevin.
 - Plays the same games as Kevin and can turn them back on him.
-- **Expressions:** smirk.
+- **Expressions:** smirk, annoyed.
 - Same rule as Kevin: no ethnic stereotypes. The rivalry comes from character, not culture.
 
 ## Cast and narration rules
