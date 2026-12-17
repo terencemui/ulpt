@@ -30,6 +30,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Optional `sheet(t, { kevin, daniel, camera })` on a Set: called each frame after the sheet's own posing and camera, so a Set can sit the cast or show extra framings (lengthen its spec's `hold` to fit).
 - `kevins_car` (T07): Kevin's beat-up car (a Prop), shown on a street. `SETS.kevins_car.car(parent)` builds just the car (`{ root, wheel, phoneSpot }`), `drive(t)` seats a Rig at the wheel (add its root to `car.root`), `frame(camera, car, 'windshield' | 'side')` sets the 9:16 framings. Sheet: orbit, windshield from 6 s, side window from 9.5 s, phone in Kevin's hand from 11.5 s (13.5 s).
 - `store_counter` (T10): a returns desk: teal counter (top y 3.1, z -3.4) with a register, card reader, bell and a returned box; RETURNS and "NO RECEIPT? NO RETURN." signs on the back wall (z -9). Grip Props on their own: `hold(K.gripR, SETS.store_counter.makeReceipt())`, `hold(K.gripL, SETS.store_counter.makeCash())`, printed on both faces. Its `sheet` hook puts them in Grips.
+- `office` (T13): a conference room: long table (top y 2.36, x -4.5..4.5, z -5.2..-2.0), blue swivel chairs, a whiteboard agenda on the back wall (z -9), a side table of free lanyards. Sit a Rig behind the table facing the camera: `pose(kevin, SETS.office.sit(t, 0))` (seat 0 or 1, at `SETS.office.SEATS`). Sheet: orbit, standing from 6 s, seated from 8.5 s (13 s).
 
 ## Rigs
 - Both return a normal `makeKid` rig, so `pose`, `POSES`, `mix` and `setFace` all work.
