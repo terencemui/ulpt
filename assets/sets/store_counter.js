@@ -2,10 +2,10 @@
 // Counter across the room at z -3.4, top at y 3.1, x -5..5. Register on it at x .6 (display faces the customer side, +z).
 // Back wall at z -9 with a RETURNS sign and a NO RECEIPT? NO RETURN. sign. Kevin and Daniel stand on the customer side.
 // Grip Props, buildable on their own:  hold(kevin.gripR, SETS.store_counter.makeReceipt());  hold(daniel.gripL, SETS.store_counter.makeCash());
-// Both stand upright when the forearm points forwards (armR [10, 8, 80]) and are printed on both faces, so they read from either side.
+// Both stand upright when the forearm points forwards (armR [10, 8, 80]; the sheet tips them back with [24, 8, 62]) and are printed on both faces.
 SETS.store_counter = {
   makeReceipt() {   // a long white till receipt, .56 wide, 1.3 tall, torn zigzag at the top
-    const g = new THREE.Group(), map = once('receipt-tex', () => paint(160, 380, (c, W, H) => {
+    const g = new THREE.Group(), map = once('store_counter-receipt-tex', () => paint(160, 380, (c, W, H) => {
       c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
       const line = (y, w, col = '#9aa0aa', h = 8) => { c.fillStyle = col; c.fillRect(18, y, w, h); };
       c.fillStyle = '#3a3f4a'; c.font = '800 26px "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.fillText('RECEIPT', W / 2, 52);
@@ -13,21 +13,21 @@ SETS.store_counter = {
       c.fillStyle = '#3a3f4a'; c.fillRect(18, 316, W - 36, 4); c.font = '800 22px "Helvetica Neue", Arial, sans-serif';
       c.textAlign = 'left'; c.fillText('TOTAL', 18, 348); c.textAlign = 'right'; c.fillText('$$$', W - 18, 348);
     }));
-    SETS.store_counter.twoSided(g, once('receipt-geo', () => new THREE.PlaneGeometry(.56, 1.3)), once('receipt-paper', () => new THREE.MeshStandardMaterial({ map, roughness: .8 })), 0, .55, 0, 0);
+    SETS.store_counter.twoSided(g, once('store_counter-receipt-geo', () => new THREE.PlaneGeometry(.56, 1.3)), once('store_counter-receipt-paper', () => new THREE.MeshStandardMaterial({ map, roughness: .8 })), 0, .55, 0, 0);
     return g;
   },
 
   makeCash() {   // three green bills fanned out of the fist, each .46 x .98
-    const g = new THREE.Group(), map = once('cash-tex', () => paint(256, 120, (c, W, H) => {
+    const g = new THREE.Group(), map = once('store_counter-cash-tex', () => paint(256, 120, (c, W, H) => {
       c.fillStyle = '#86c97a'; c.fillRect(0, 0, W, H);
       c.strokeStyle = '#3f8a45'; c.lineWidth = 6; c.strokeRect(10, 10, W - 20, H - 20);
       c.fillStyle = '#5fae5c'; c.beginPath(); c.ellipse(W / 2, H / 2, 34, 34, 0, 0, TAU); c.fill();
       c.fillStyle = '#2f6e36'; c.font = '900 46px "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', W / 2, H / 2 + 2);
       for (const x of [34, W - 34]) { c.beginPath(); c.arc(x, H / 2, 12, 0, TAU); c.fill(); }
     }));
-    const bill = once('cash-mat', () => new THREE.MeshStandardMaterial({ map, roughness: .7 }));
+    const bill = once('store_counter-cash-mat', () => new THREE.MeshStandardMaterial({ map, roughness: .7 }));
     // the texture runs along the bill's length, turned 90° so it lies along +y out of the fist
-    [-14, 0, 14].forEach((a, i) => SETS.store_counter.twoSided(g, once('cash-geo', () => new THREE.PlaneGeometry(.98, .46)), bill, Math.sin(a * D) * -.3, .36, i * .02, 90 + a));
+    [-14, 0, 14].forEach((a, i) => SETS.store_counter.twoSided(g, once('store_counter-cash-geo', () => new THREE.PlaneGeometry(.98, .46)), bill, Math.sin(a * D) * -.3, .36, i * .02, 90 + a));
     return g;
   },
 
