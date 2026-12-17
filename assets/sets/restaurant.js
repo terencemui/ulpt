@@ -1,9 +1,9 @@
-// Café counter Set (T12): an order counter with a till and a drink fountain, a menu board on the back wall, and a condiment
+// Restaurant Set (T12): a fast-food order counter with a till and a drink fountain, a menu board on the back wall, and a condiment
 // station out front (napkins, ketchup and mustard pumps, straws, lids and a row of cups). For free-refill and condiment tips. No brands.
 // make(scene) returns { counter, fountain, station, cups }: hide one of the station's cups (visible = false) when Kevin takes it.
-// Take a cup: hold(kevin.gripL, SETS.cafe_counter.cup()).position.y = SETS.cafe_counter.CUP_GRIP (the fist closes round its middle).
+// Take a cup: hold(kevin.gripL, SETS.restaurant.cup()).position.y = SETS.restaurant.CUP_GRIP (the fist closes round its middle).
 // The cup works on its own, so any episode can put it in a Grip. The station's top is at STATION_Y; the order counter's at COUNTER_Y.
-SETS.cafe_counter = {
+SETS.restaurant = {
   STATION_Y: 2.4,                            // top of the condiment station (at make().station)
   COUNTER_Y: 2.7,                            // top of the order counter
   CUP_GRIP: -.4,                             // cup offset in a Grip, so the fist holds it round the middle
@@ -17,7 +17,7 @@ SETS.cafe_counter = {
     return g;
   },
   make(scene) {
-    const S = SETS.cafe_counter, BACK = -10;
+    const S = SETS.restaurant, BACK = -10;
     // a flat picture (a painted canvas) on a parent, facing +z unless turned by ry degrees
     const decal = (parent, tex, w, h, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: .7 })); m.position.set(x, y, z); m.rotation.y = ry * D; m.receiveShadow = true; parent.add(m); return m; };
     makeRoom(scene, { w: 24, d: 40, h: 11, back: BACK, wall: '#fff1dc', ceiling: '#f3f1ea', floor: null, lamps: 2 });
@@ -43,9 +43,6 @@ SETS.cafe_counter = {
     ['#e8384f', '#ffb400', '#22a06b', '#2f7be0'].forEach((c, i) => { const x = -1.17 + i * .78;
       add(fountain, block(.62, .8, .08, { r: .05, shade: 0 }), c, x, 1.75, .59);                 // flavour panels
       add(fountain, block(.22, .3, .22, { r: .05 }), '#5b6270', x, .95, .5); });                 // nozzles
-    const refill = paint(512, 224, (c) => { c.fillStyle = '#22a06b'; c.fillRect(0, 0, 512, 224); chalk(c, 'FREE', 256, 22, 76, '#ffd23f', 5); chalk(c, 'REFILLS', 256, 124, 76, '#ffffff', 6); });
-    add(fountain, block(2.6, 1.24, .1, { r: .05 }), '#ffffff', 0, 3.05, -.1); decal(fountain, refill, 2.4, 1.05, 0, 3.05, -.04);
-    add(fountain, tube(.05, .4), '#9aa3b4', 0, 2.45, -.15);
 
     // menu board on the back wall: three dark panels, a simple picture and a price on each
     const menu = (draw, price, x) => { const t = paint(256, 256, (c) => { c.fillStyle = '#2b2f38'; c.fillRect(0, 0, 256, 256); draw(c); chalk(c, price, 128, 186, 48, '#ffd23f', 3); });
@@ -81,7 +78,7 @@ SETS.cafe_counter = {
   // the Set sheet: from 9 s a close-up of Kevin at the condiment station, reaching for the nearest cup; at 10.5 s it's in his left Grip (the station side)
   sheet(t, { kevin, daniel, camera }) {
     if (t < 9) return;
-    const S = SETS.cafe_counter, got = t >= 10.5, cup = S._cups.at(-1);   // the cup nearest Kevin
+    const S = SETS.restaurant, got = t >= 10.5, cup = S._cups.at(-1);   // the cup nearest Kevin
     cup.visible = !got;
     if (got && !kevin.gripL.children.length) hold(kevin.gripL, S.cup()).position.y = S.CUP_GRIP;
     if (!got) hold(kevin.gripL, null);
