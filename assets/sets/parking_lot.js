@@ -20,10 +20,10 @@ SETS.parking_lot = {
   },
   make(scene) {
     const S = SETS.parking_lot, flat = (m) => { m.castShadow = false; return m; };
-    add(scene, block(200, 1, 200, { r: .02, shade: 0 }), '#5fbf4f', 0, -.62, 0).castShadow = false;          // grass beyond
+    flat(add(scene, block(200, 1, 200, { r: .02, shade: 0 }), '#5fbf4f', 0, -.62, 0));          // grass beyond
     flat(add(scene, block(70, 1, 70, { r: .02, shade: 0 }), '#6b707b', 0, -.5, 25));                        // asphalt, z -10 to 60
     // painted spaces: white lines between them, a wheel stop at the back of each
-    for (let i = 0; i <= S.SPACES.length; i++) flat(add(scene, block(.28, .04, 15, { r: .01, shade: 0 }), '#ffffff', -22.5 + i * 9, .02, 0));
+    for (const x of [...S.SPACES.map((c) => c - 4.5), S.SPACES.at(-1) + 4.5]) flat(add(scene, block(.28, .04, 15, { r: .01, shade: 0 }), '#ffffff', x, .02, 0));   // spaces 9 wide
     for (const x of S.SPACES) add(scene, block(4.2, .35, .55, { r: .14 }), '#d9d6ce', x, .18, -6.1);
     for (let x = -33; x <= 33; x += 6) flat(add(scene, block(3, .04, .28, { r: .01, shade: 0 }), '#ffd23f', x, .02, 16));   // dashed yellow lane centre
     // curb, sidewalk and a strip of grass with trees, bushes and a lamp post behind the row
@@ -38,12 +38,12 @@ SETS.parking_lot = {
     p.position.set(0, 5.6, .07); sign.add(p);
     PROPS.cloud(scene, -10, 20, -45, 1.4); PROPS.cloud(scene, 14, 24, -50, 1.2);
     // the cars: Kevin's backed into the middle space, nose out; the generic ones clean and plain, a mix of nose-in and backed in
-    const kevinsCar = SETS.kevins_car.car(scene);
+    const kevinsCar = SETS.kevins_car.car(scene); kevinsCar.root.position.x = S.SPACES[2];
     const cars = [['#e0464e', -18, 0], ['#f5f6f8', 9, 180], ['#7c8796', 18, 0]].map(([c, x, ry]) => { const g = S.sedan(scene, c); g.position.set(x, 0, 0); g.rotation.y = ry * D; return g; });
     return { kevinsCar, cars };
   },
   stage: { sky: '#7cc6ff', shadow: [-30, 30, 24, -30] },
-  cast: [[-6.2, 6.5], [3.6, 13]],                                 // Kevin in the empty space by his driver's door, Daniel in the lane for scale
+  cast: [[-6.2, 6.5], [7.6, 10.5]],                               // Kevin in the empty space by his driver's door, Daniel in front of the white car for scale
   orbit: { look: [0, 3.2, 2], dist: 36, y: 14, arc: 32 },
-  shot: { pos: [0, 13, 35], look: [0, 3.4, 4] },
+  shot: { pos: [0, 19, 44], look: [0, 2.4, 2] },
 };
