@@ -2,10 +2,11 @@
 // make(scene) returns { cart, stand, cups }: move the cart, or hide a cup on the tray when Kevin takes it.
 // Push the cart: put it CART_REACH in front of the pusher, same yaw, and pose his arms with PUSH_ARMS (both hands land on the handle).
 // Take a sample: hold(kevin.gripR, SETS.supermarket.sample()).position.y = .5 (so the cup pokes out of the fist) and hide one of
-// the tray's cups (visible = false). The tray top is at y 2.45; armR [40, 0, 50] lifts the cup to his face.
+// the tray's cups (visible = false). The tray top is at TRAY_Y; armR [40, 0, 50] lifts the cup up to his chin.
 SETS.supermarket = {
   CART_REACH: 1.45,                          // handle distance in front of the pusher's root, along his facing
   PUSH_ARMS: { armL: [50, 4, 22], armR: [50, 4, 22], lean: 6 },
+  TRAY_Y: 2.45,                              // top of the sample stand's tray (the stand is at make().stand)
   // a paper sample cup with a cheese cube on a toothpick. Origin at the cup's base, +y up, so it sits upright in a Grip
   sample(parent = null) {
     const g = group(parent);
@@ -16,7 +17,7 @@ SETS.supermarket = {
   // a wire cart. Origin on the floor under the middle of the handle; the basket goes off towards +z
   cart(parent = null) {
     const g = group(parent), steel = '#c9d1da', dark = '#7d8794';
-    const wire = once('cartwire', () => { const t = paint(128, 128, (c) => { c.strokeStyle = '#b4bfcb'; c.lineWidth = 9; for (let i = 0; i <= 128; i += 32) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 128); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(128, i); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+    const wire = once('supermarket.cartwire', () => { const t = paint(128, 128, (c) => { c.strokeStyle = '#b4bfcb'; c.lineWidth = 9; for (let i = 0; i <= 128; i += 32) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 128); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(128, i); c.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
     const mesh = (w, h, rep, x, y, z, ry) => { const t = wire.clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, alphaTest: .4, transparent: true, side: THREE.DoubleSide, roughness: .4, metalness: .2 }));
       m.position.set(x, y, z); m.rotation.y = ry * D; m.castShadow = m.receiveShadow = true; g.add(m); return m; };
@@ -37,6 +38,8 @@ SETS.supermarket = {
   },
   make(scene) {
     const S = SETS.supermarket, r = rng(9), BACK = -18;
+    // a flat picture (a painted canvas) on a parent, facing +z unless turned by ry degrees
+    const decal = (parent, tex, w, h, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: .7 })); m.position.set(x, y, z); m.rotation.y = ry * D; m.receiveShadow = true; parent.add(m); return m; };
     const packs = ['#e84a5f', '#2aa7a0', '#f6b73c', '#4a7fe0', '#8d55ff', '#59b84a', '#ff8fb0', '#ff7a2f'];
     makeRoom(scene, { w: 26, d: 40, h: 11, back: BACK, wall: '#eaf3ee', ceiling: '#f3f1ea', floor: null, lamps: 4 });
     // floor: big white and pale grey tiles
@@ -68,29 +71,29 @@ SETS.supermarket = {
     for (const s of [-1, 1]) {
       const g = group(scene, s * 5.6, 0, -1.5 + .25); add(g, block(2.6, .8, 1.4, { r: .08 }), '#2f7be0', 0, .4, .6);
       [5, 4, 3].forEach((n, row) => { for (let i = 0; i < n; i++) add(g, tube(.24, .55), packs[(row + (s > 0 ? 3 : 0)) % packs.length], (i - (n - 1) / 2) * .5, 1.08 + row * .57, .6); });
-      const sign = paint(256, 128, (c) => { c.fillStyle = '#ff4f5e'; c.fillRect(0, 0, 256, 128); chalk(c, 'SALE', 128, 30, 66, '#ffffff', 4); });
+      const sale = paint(256, 128, (c) => { c.fillStyle = '#ff4f5e'; c.fillRect(0, 0, 256, 128); chalk(c, 'SALE', 128, 30, 66, '#ffffff', 4); });
       add(g, block(2.2, 1.1, .1, { r: .05 }), '#ffffff', 0, 3.4, .2);
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(2, .95), new THREE.MeshStandardMaterial({ map: sign, roughness: .7 })); m.position.set(0, 3.4, .26); g.add(m);
+      decal(g, sale, 2, .95, 0, 3.4, .26);
     }
-    // hanging aisle sign over the aisle, and a GROCERY banner on the back wall
-    const hang = (text, color, y, z, w, h) => { const t = paint(Math.round(64 * w), Math.round(64 * h), (c, W2, H2) => { c.fillStyle = color; c.fillRect(0, 0, W2, H2); chalk(c, text, W2 / 2, H2 * .22, H2 * .56, '#ffffff', 7); });
-      const g = group(scene, 0, y, z); add(g, block(w + .2, h + .2, .12, { r: .05 }), '#ffffff'); for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: .7 })); m.position.z = s * .07; m.rotation.y = s > 0 ? 0 : Math.PI; g.add(m); } return g; };
-    const aisle = hang('AISLE 3', '#2f7be0', 8.6, -1.5, 4.4, 1.2); for (const s of [-1, 1]) add(aisle, tube(.03, 2), '#9aa3b4', s * 1.8, 1.6, 0);
-    hang('GROCERY', '#22a06b', 7.4, BACK + .2, 8, 1.6);
+    // hanging aisle sign over the aisle, and a GROCERY banner on the back wall (sign: a two-sided board)
+    const sign = (text, color, y, z, w, h) => { const t = paint(Math.round(64 * w), Math.round(64 * h), (c, W2, H2) => { c.fillStyle = color; c.fillRect(0, 0, W2, H2); chalk(c, text, W2 / 2, H2 * .22, H2 * .56, '#ffffff', 7); });
+      const g = group(scene, 0, y, z); add(g, block(w + .2, h + .2, .12, { r: .05 }), '#ffffff'); for (const s of [-1, 1]) decal(g, t, w, h, 0, 0, s * .07, s > 0 ? 0 : 180); return g; };
+    const aisle = sign('AISLE 3', '#2f7be0', 8.6, -1.5, 4.4, 1.2); for (const s of [-1, 1]) add(aisle, tube(.03, 2), '#9aa3b4', s * 1.8, 1.6, 0);
+    sign('GROCERY', '#22a06b', 7.4, BACK + .2, 8, 1.6);
     // free-sample stand: a checked tablecloth, a silver tray of cups and a FREE sign on a post
     const stand = group(scene, -3.7, 0, 2), cloth = paint(128, 128, (c) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 128, 128); c.fillStyle = 'rgba(232,56,79,.85)'; for (let i = 0; i < 4; i++) { c.fillRect(i * 32, 0, 16, 128); c.fillRect(0, i * 32, 128, 16); } });
     cloth.wrapS = cloth.wrapT = THREE.RepeatWrapping; cloth.repeat.set(2, 2);
     add(stand, block(2.6, 2.3, 1.4, { r: .08, shade: .1 }), plastic('#ffffff', { map: cloth }), 0, 1.15, 0);
     add(stand, tube(.85, .08, { seg: 32 }), '#d7dde3', 0, 2.36, 0); add(stand, tube(.92, .05, { seg: 32 }), '#b9c2cc', 0, 2.42, 0);
-    const cups = []; for (let i = 0; i < 7; i++) { const a = i / 6 * TAU, rr = i === 6 ? 0 : .52; cups.push(S.sample(stand)); cups[i].position.set(rr * Math.cos(a), 2.45, rr * Math.sin(a)); }
-    add(stand, tube(.06, 2.2), '#9aa3b4', .95, 3.4, -.45); const free = paint(256, 160, (c) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, 256, 160); chalk(c, 'FREE', 128, 22, 70, '#e8384f', 5); chalk(c, 'SAMPLES', 128, 112, 30, '#221b1d', 6); });
-    add(stand, block(1.7, 1.08, .1, { r: .05 }), '#ffffff', .95, 4.8, -.45);
-    const fm = new THREE.Mesh(new THREE.PlaneGeometry(1.56, .94), new THREE.MeshStandardMaterial({ map: free, roughness: .7 })); fm.position.set(.95, 4.8, -.39); stand.add(fm);
+    const cups = []; for (let i = 0; i < 7; i++) { const a = i / 6 * TAU, rr = i === 6 ? 0 : .52; cups.push(S.sample(stand)); cups[i].position.set(rr * Math.cos(a), S.TRAY_Y, rr * Math.sin(a)); }
+    add(stand, tube(.06, 2.2), '#9aa3b4', -.95, 3.4, -.45); const free = paint(256, 160, (c) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, 256, 160); chalk(c, 'FREE', 128, 22, 70, '#e8384f', 5); chalk(c, 'SAMPLES', 128, 112, 30, '#221b1d', 6); });
+    add(stand, block(1.7, 1.08, .1, { r: .05 }), '#ffffff', -.95, 4.8, -.45);
+    decal(stand, free, 1.56, .94, -.95, 4.8, -.39);
     // the cart, parked front right, angled into the shot
-    const cart = S.cart(scene); cart.position.set(3.9, 0, 2.6); cart.rotation.y = -150 * D;
+    const cart = S.cart(scene); cart.position.set(4.4, 0, 2.2); cart.rotation.y = -150 * D;
     return { cart, stand, cups };
   },
-  cast: [[-1.1, 3.4], [1.3, 3.6]],
+  cast: [[-1.4, 3.4], [.9, 3.6]],
   orbit: { look: [0, 3.4, -2], dist: 20, y: 6.5, arc: 28 },
   shot: { pos: [0, 6.4, 23], look: [0, 3.9, -3] },
 };
