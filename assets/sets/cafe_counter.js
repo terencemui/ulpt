@@ -1,17 +1,17 @@
 // Café counter Set (T12): an order counter with a till and a drink fountain, a menu board on the back wall, and a condiment
 // station out front (napkins, ketchup and mustard pumps, straws, lids and a row of cups). For free-refill and condiment tips. No brands.
 // make(scene) returns { counter, fountain, station, cups }: hide one of the station's cups (visible = false) when Kevin takes it.
-// Take a cup: hold(kevin.gripR, SETS.cafe_counter.cup()).position.y = SETS.cafe_counter.CUP_GRIP (the fist closes round its middle).
+// Take a cup: hold(kevin.gripL, SETS.cafe_counter.cup()).position.y = SETS.cafe_counter.CUP_GRIP (the fist closes round its middle).
 // The cup works on its own, so any episode can put it in a Grip. The station's top is at STATION_Y; the order counter's at COUNTER_Y.
 SETS.cafe_counter = {
   STATION_Y: 2.4,                            // top of the condiment station (at make().station)
   COUNTER_Y: 2.7,                            // top of the order counter
   CUP_GRIP: -.4,                             // cup offset in a Grip, so the fist holds it round the middle
   // a paper soda cup with a domed lid and a striped straw. Origin at the cup's base, +y up, so it stands upright in a Grip
-  cup(parent = null, color = '#e8384f') {
+  cup(parent = null) {
     const g = group(parent);
     add(g, tube(.19, .8, { top: .25 }), '#ffffff', 0, .4, 0);
-    add(g, tube(.235, .26, { top: .245 }), color, 0, .45, 0);                  // a colour band round the middle
+    add(g, tube(.235, .26, { top: .245 }), '#e8384f', 0, .45, 0);                  // a colour band round the middle
     add(g, tube(.27, .07), '#f1f1ee', 0, .83, 0); add(g, tube(.24, .1, { top: .16 }), '#f1f1ee', 0, .91, 0);
     add(g, tube(.035, .7, { seg: 8 }), '#ffd23f', .05, 1.15, 0, 0, 0, -8);
     return g;
@@ -75,7 +75,19 @@ SETS.cafe_counter = {
     add(station, tube(.27, .45), '#f1f1ee', .65, SY + .23, -.45);                                // a stack of lids
     add(station, tube(.25, 1.3, { top: .19 }), '#ffffff', 1.4, SY + .65, -.4);                   // a stack of cups, upside down
     const cups = [-.6, -.1, .4, .9].map((x) => { const c = S.cup(station); c.position.set(x, SY, .35); return c; });
+    S._cups = cups;                          // for the sheet hook
     return { counter, fountain, station, cups };
+  },
+  // the Set sheet: from 9 s a close-up of Kevin at the condiment station, reaching for the nearest cup; at 10.5 s it's in his left Grip (the station side)
+  sheet(t, { kevin, daniel, camera }) {
+    if (t < 9) return;
+    const S = SETS.cafe_counter, got = t >= 10.5, cup = S._cups.at(-1);   // the cup nearest Kevin
+    cup.visible = !got;
+    if (got && !kevin.gripL.children.length) hold(kevin.gripL, S.cup()).position.y = S.CUP_GRIP;
+    if (!got) hold(kevin.gripL, null);
+    pose(kevin, { ...POSES.stand(t, 0), x: -1.9, z: 3.1, yaw: got ? 15 : 45, armL: got ? [40, 0, 50] : [60, 50, 10], face: got ? 'smug' : 'deadpan' });
+    pose(daniel, { ...POSES.stand(t, 1.7), x: 3.4, z: 3.8, face: 'smirk' });   // out of the close-up
+    camera.position.set(-3.4, 5, 13.5); camera.lookAt(-3, 3.3, 1.8);
   },
   cast: [[-1.2, 3.6], [1.5, 3.8]],              // Kevin by the condiment station, Daniel in front of the counter
   orbit: { look: [0, 3.6, -3], dist: 20, y: 6.5, arc: 28 },
