@@ -43,6 +43,22 @@ SETS.gym = {
     for (const [x, c] of [[5.6, '#2f7be0'], [6.6, '#ff5a4a']]) { add(g, ball(.48), c, x, .48, -4.4); add(g, once('kb-handle', () => shaded(new THREE.TorusGeometry(.3, .07, 8, 20, Math.PI), .1)), c, x, .9, -4.4); }
     add(g, block(.9, .08, 1.1, { r: .03, shade: 0 }), '#ffffff', -7.3, 1.54, -4.6, 0, 8);
   },
+  // Set sheet extras: Daniel on the bench with his shaker from 9 s, then flexing at the mirror with it on the ledge from 11.5 s (13.5 s)
+  sheet(t, { kevin, daniel, camera }) {
+    const S = this.SPOTS, scene = daniel.root.parent;
+    if (t < 9) return;
+    if (t < 11.5) {
+      if (daniel.shaker.parent !== daniel.gripR) hold(daniel.gripR, daniel.shaker);
+      pose(daniel, { ...POSES.sit(t), armR: [20, 8, 70], x: S.bench[0] + .6, y: S.bench[1], z: S.bench[2], face: 'smirk' });
+      pose(kevin, { ...POSES.stand(t), x: -1.2, z: -2.6, yaw: -40, face: 'deadpan' });
+      camera.position.set(-3.2, 4.6, 7.5); camera.lookAt(-5, 3, -4.6);
+    } else {
+      if (daniel.shaker.parent !== scene) { hold(daniel.gripR, null); scene.add(daniel.shaker); daniel.shaker.position.set(...S.shaker); }
+      pose(daniel, { ...POSES.cheer(t), x: S.mirror[0], y: S.mirror[1], z: S.mirror[2], yaw: 180, face: 'smirk' });
+      pose(kevin, { ...POSES.stand(t), x: -1.8, z: -2, yaw: 150, face: 'deadpan' });
+      camera.position.set(4.2, 6, 6.5); camera.lookAt(.6, 3.8, -7.4);
+    }
+  },
   cast: [[-2.8, 2], [2.8, 2]],
   shot: { pos: [0, 4.6, 21], look: [0, 4.2, -3] },
   orbit: { look: [0, 2.6, -5], dist: 21, y: 10, arc: 28 },
