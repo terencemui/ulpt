@@ -3,10 +3,10 @@
 // Screen copy is fixed (caller UNKNOWN, 47:00, 40 missed calls...). shortcut: no per-episode text, add a text option when a second episode needs other words.
 // The screen is on the phone's -z face, so it faces the holder when the forearm points forwards (it faces him in every Grip).
 // SETS.phone.SCREENS lists the names. make(scene) is the Set sheet's showcase (Kevin with it in hand, at his ear and at arm's length,
-// plus a board of every screen); episodes call makePhone. Tested holds (set the phone's rotation in degrees, and its position, in the Grip):
+// plus a board of every screen); episodes call makePhone. Tested holds (the showcase below; tilt = the phone's rotation in degrees, at = its position, both in the Grip):
 //   showing it to camera: armR [24, 8, 62], rotation [0, 180, 0].
-//   arm's length, held up in front of his face, screen to him: armL [100, -24, 4], lean -8, rotation [28, -50, 10], position [-.05, .37, .14].
-//   at the ear, screen flat against the side of his head: armR [84, 21, 126], head [0, 0, -6], rotation [126, 69, -20], position [-.51, .16, .12].
+//   arm's length, held up in front of his face, screen to him: armL [100, -24, 4], lean -8, head [-4, 0, 0], rotation [28, -50, 10], position [-.05, .37, .14].
+//   at the ear, screen flat against the side of his head: armR [87, -15, 123], head [0, 0, -6], rotation [-57, 75, 163], position [-.42, -.09, -.06].
 SETS.phone = {
   SCREENS: ['off', 'incoming', 'call_ended', 'call_failed', 'airplane_off', 'airplane_on', 'missed_calls', 'notification', 'chat'],
   SIZE: [.62, 1.18, .12],   // width, height, depth in world units (a fist is .82 wide)
@@ -102,7 +102,7 @@ SETS.phone = {
     const showcase = [
       { x: -4.6, screen: 'incoming', grip: 'gripR', pose: { armR: [24, 8, 62], face: 'smug' }, tilt: [0, 180, 0] },                         // screen turned to us
       { x: 0, screen: 'call_failed', grip: 'gripL', pose: { armL: [100, -24, 4], lean: -8, head: [-4, 0, 0], face: 'squint' }, tilt: [28, -50, 10], at: [-.05, .37, .14] },   // up in front of his face, screen to him
-      { x: 4.6, screen: 'call_ended', grip: 'gripR', pose: { armR: [84, 21, 126], head: [0, 0, -6], face: 'frozen' }, tilt: [126, 69, -20], at: [-.51, .16, .12] },   // flat against his ear
+      { x: 4.6, screen: 'call_ended', grip: 'gripR', pose: { armR: [87, -15, 123], head: [0, 0, -6], face: 'frozen' }, tilt: [-57, 75, 163], at: [-.42, -.09, -.06] },   // flat against his ear
     ];
     for (const s of showcase) {
       const K = makeKevin(); scene.add(K.root);
