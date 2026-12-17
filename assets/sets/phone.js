@@ -3,8 +3,10 @@
 // Screen copy is fixed (caller UNKNOWN, 47:00, 40 missed calls...). shortcut: no per-episode text, add a text option when a second episode needs other words.
 // The screen is on the phone's -z face, so it faces the holder when the forearm points forwards (it faces him in every Grip).
 // SETS.phone.SCREENS lists the names. make(scene) is the Set sheet's showcase (Kevin with it in hand, at his ear and at arm's length,
-// plus a board of every screen); episodes call makePhone. Tested holds: showing it to camera armR [24, 8, 62] + phone.rotation.y = 180°;
-// arm's length armL [94, 4, 4]; at the ear armR [130, -22, 118] + phone.rotation.y = 90°.
+// plus a board of every screen); episodes call makePhone. Tested holds (the showcase below; tilt = the phone's rotation in degrees, at = its position, both in the Grip):
+//   showing it to camera: armR [24, 8, 62], rotation [0, 180, 0].
+//   arm's length, held up in front of his face, screen to him: armL [100, -24, 4], lean -8, head [-4, 0, 0], rotation [28, -50, 10], position [-.05, .37, .14].
+//   at the ear, screen flat against the side of his head: armR [87, -15, 123], head [0, 0, -6], rotation [-57, 75, 163], position [-.42, -.09, -.06].
 SETS.phone = {
   SCREENS: ['off', 'incoming', 'call_ended', 'call_failed', 'airplane_off', 'airplane_on', 'missed_calls', 'notification', 'chat'],
   SIZE: [.62, 1.18, .12],   // width, height, depth in world units (a fist is .82 wide)
@@ -99,12 +101,12 @@ SETS.phone = {
     const P = SETS.phone, LIFT = 4.6;   // the board's grid sits above everyone's heads
     const showcase = [
       { x: -4.6, screen: 'incoming', grip: 'gripR', pose: { armR: [24, 8, 62], face: 'smug' }, tilt: [0, 180, 0] },                         // screen turned to us
-      { x: 0, screen: 'call_failed', grip: 'gripL', pose: { armL: [94, 4, 4], lean: -6, head: [-4, 0, 0], face: 'squint' } },                 // screen to him
-      { x: 4.6, screen: 'call_ended', grip: 'gripR', pose: { armR: [130, -22, 118], head: [0, 0, -6], face: 'frozen' }, tilt: [0, 90, 0] },   // along his cheek
+      { x: 0, screen: 'call_failed', grip: 'gripL', pose: { armL: [100, -24, 4], lean: -8, head: [-4, 0, 0], face: 'squint' }, tilt: [28, -50, 10], at: [-.05, .37, .14] },   // up in front of his face, screen to him
+      { x: 4.6, screen: 'call_ended', grip: 'gripR', pose: { armR: [87, -15, 123], head: [0, 0, -6], face: 'frozen' }, tilt: [-57, 75, 163], at: [-.42, -.09, -.06] },   // flat against his ear
     ];
     for (const s of showcase) {
       const K = makeKevin(); scene.add(K.root);
-      const phone = hold(K[s.grip], P.makePhone(s.screen)); if (s.tilt) phone.rotation.set(...s.tilt.map((a) => a * D));
+      const phone = hold(K[s.grip], P.makePhone(s.screen)); if (s.tilt) phone.rotation.set(...s.tilt.map((a) => a * D)); if (s.at) phone.position.set(...s.at);
       pose(K, { ...POSES.stand(0), ...s.pose, x: s.x, z: 1 });
     }
     const board = group(scene, 0, LIFT, -7), gx = .95, gy = 1.62;
