@@ -105,6 +105,7 @@ ulpt/
 │   ├── setsheet.scene.js  # Set sheet scene (one Set or Prop, picked by the spec's "set")
 │   ├── sets/              # one Set or Prop per file (<name>.js) + its Set sheet spec (<name>.roblox.json), ADR 0002
 │   └── sheet/             # character sheet render (mp4 + contact sheet); Set sheets in sheet/sets/
+├── review/                # reusable review page for the user: index.html (generic) + review.js (this review's items); see review/README.md
 └── episodes/
     ├── 01-airplane-mode/
     │   ├── CLAUDE.md          # episode context (ULPT, notes, open questions)

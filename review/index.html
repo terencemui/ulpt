@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULPT review</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --mute:#6b6a66; --line:#e3e1dc; --ok:#2f7d4f; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 12px; max-width:1200px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:24px; }
+  .sub { color:var(--mute); }
+  .progress { margin-top:10px; font-weight:600; display:flex; gap:12px; align-items:center; }
+  .progress button { font:inherit; font-weight:600; padding:4px 12px; border:1px solid var(--ink); border-radius:6px; background:var(--ink); color:#fff; cursor:pointer; }
+  main { max-width:1200px; margin:auto; padding:0 32px 60px; }
+  section.global { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:16px 0 24px; }
+  section.global h2 { font-size:16px; margin:0 0 8px; }
+  article { display:grid; grid-template-columns:300px 1fr; gap:24px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:20px; }
+  article.approved { border-color:var(--ok); box-shadow:0 0 0 2px #2f7d4f22; }
+  video { width:100%; aspect-ratio:9/16; background:#000; border-radius:8px; }
+  .sheet { margin-top:8px; }
+  .sheet img { width:100%; border-radius:6px; border:1px solid var(--line); }
+  h3 { margin:0 0 2px; font-size:18px; }
+  .meta { color:var(--mute); font-size:13px; margin-bottom:10px; }
+  .meta a { color:inherit; }
+  ul { margin:6px 0 10px; padding-left:20px; }
+  .notes { background:#fff7ea; border-left:3px solid var(--warn); padding:8px 12px; border-radius:4px; font-size:14px; }
+  .notes b { color:var(--warn); }
+  label.approve { display:inline-flex; gap:8px; align-items:center; margin-top:12px; font-weight:600; cursor:pointer; }
+  textarea { width:100%; min-height:56px; margin-top:8px; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  code { background:#efede8; padding:1px 4px; border-radius:3px; font-size:13px; }
+  article.textonly { grid-template-columns:1fr; }
+  img.still { width:100%; border-radius:8px; }
+  @media (max-width:800px) { article { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="sub"><span id="sub"></span> Ticks and notes save in this browser only; click Save feedback to hand them over.</div>
+  <div class="progress"><span id="progress"></span> <button id="export">Save feedback</button></div>
+</header>
+<main>
+<section class="global" id="global"><h2>Across all items</h2><ul></ul></section>
+<div id="cards"></div>
+</main>
+<script src="review.js"></script>
+<script>
+// Generic review page: all content comes from window.REVIEW in review.js (see README.md).
+const { id, title, sub = '', repo = '', global = [], items: T } = window.REVIEW;
+document.title = title;
+document.getElementById('title').textContent = title;
+document.getElementById('sub').textContent = sub;
+const g = document.getElementById('global');
+if (global.length) g.querySelector('ul').innerHTML = global.map(x => `<li>${x}</li>`).join(''); else g.remove();
+const KEY = `ulpt-review:${id}`, state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); progress(); };
+const progress = () => document.getElementById('progress').textContent =
+  `${T.filter(t => state[t.id]?.ok).length} / ${T.length} approved`;
+const links = t => [
+  t.issue && repo && `<a href="${repo}/issues/${t.issue}" target="_blank">issue #${t.issue}</a>`,
+  t.pr && repo && `<a href="${repo}/pull/${t.pr}" target="_blank">PR #${t.pr}</a> · <a href="${repo}/pull/${t.pr}/files" target="_blank">diff</a>`,
+  ...(t.links || []).map(([label, href]) => `<a href="${href}" target="_blank">${label}</a>`),
+].filter(Boolean).join(' · ');
+const media = t => (t.video || t.sheet || t.image) ? `<div>
+      ${t.video ? `<video src="${t.video}" controls loop muted playsinline preload="metadata"></video>` : ''}
+      ${t.image ? `<a href="${t.image}" target="_blank"><img class="still" src="${t.image}" alt="${t.id}"></a>` : ''}
+      ${t.sheet ? `<details class="sheet"><summary>Contact sheet</summary><a href="${t.sheet}" target="_blank"><img src="${t.sheet}" alt="${t.id} contact sheet" loading="lazy"></a></details>` : ''}
+    </div>` : '';
+document.getElementById('cards').innerHTML = T.map(t => `
+  <article id="${t.id}" class="${state[t.id]?.ok ? 'approved' : ''} ${media(t) ? '' : 'textonly'}">
+    ${media(t)}
+    <div>
+      <h3>${t.id}: ${t.title}</h3>
+      <div class="meta">${links(t)}</div>
+      <ul>${(t.what || []).map(w => `<li>${w}</li>`).join('')}</ul>
+      ${t.notes ? `<div class="notes"><b>Worth a look:</b> ${t.notes}</div>` : ''}
+      <label class="approve"><input type="checkbox" data-id="${t.id}" ${state[t.id]?.ok ? 'checked' : ''}> Approved</label>
+      <textarea data-id="${t.id}" placeholder="Change requests for ${t.id}…">${state[t.id]?.note || ''}</textarea>
+    </div>
+  </article>`).join('');
+document.querySelectorAll('input[type=checkbox]').forEach(el => el.onchange = () => {
+  (state[el.dataset.id] ??= {}).ok = el.checked;
+  document.getElementById(el.dataset.id).classList.toggle('approved', el.checked); save();
+});
+document.querySelectorAll('textarea').forEach(el => el.oninput = () => { (state[el.dataset.id] ??= {}).note = el.value; save(); });
+document.getElementById('export').onclick = () => {
+  const out = { review: id, items: T.map(t => ({ id: t.id, issue: t.issue, title: t.title, approved: !!state[t.id]?.ok, note: state[t.id]?.note || '' })) };
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })),
+    download: `ulpt-review-${id}.json`,
+  });
+  a.click();
+};
+progress();
+</script>
+</body>
+</html>
