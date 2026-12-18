@@ -47,3 +47,10 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 ## Known rough edges
 - Daniel's sunglasses are only seen from the front or 3/4. From the side they're a sliver.
 - The skill's `build.py` renders 4.4 s plus the spec's `hold`. For a 30-45 s episode, set `hold` (for example `"hold": 35`).
+- A syntax error or a throw at load in any `sets/*.js` gives a silent blank render, not a failed build. If a render comes out empty, check the Set files first.
+- Left and right: with an object's nose (or a Rig's face) towards +z, its own left is +x. Getting this backwards is why Kevin's car was first built right-hand drive.
+- Limits left in the v1 Sets (fix when an episode needs it):
+  - `phone`: the screen text is fixed to episode 01 wording ("UNKNOWN", "40 MISSED CALLS", fixed chat lines). It's marked with a `shortcut:` comment; add a text option for the next episode that needs different words.
+  - `gym`: the mirror reflects nothing, so a mirror beat shows Daniel's back. A face-on mirror selfie needs a fake reflection, such as a second Daniel behind the glass.
+  - `supermarket`: pushing poses Kevin's arms behind the cart (`PUSH_ARMS`, `CART_REACH`). The handle isn't attached to his hands, so if the cart turns or Kevin moves, the scene keeps them lined up. The price strips have no numbers yet.
+  - `supermarket` and `restaurant` each carry their own copy of a `decal` helper. Lift it into our layer of `rigs.js` when a third Set needs it.

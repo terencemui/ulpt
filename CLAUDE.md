@@ -37,8 +37,9 @@ Animated short-form video series. Each video is a script explaining one "unethic
 ## Production plan
 1. **Reusable assets first**, built with `/animation-skills:roblox`:
    - Kevin and Daniel rigs: **built (v1)** as `makeKevin()` and `makeDaniel()` in the ULPT CHARACTERS part (our layer) of `assets/rigs.js`, the shared source (ADR 0001; Sets and Props sit beside it in `assets/sets/`, ADR 0002). Character sheet: `assets/sheet/kevin-daniel.mp4`. A Rig change counts as done only once the user approves the re-rendered sheet.
+   - Shared Sets and Props: **built and approved (v1)** in `assets/sets/`: `phone`, `kevins_car`, `apartment`, `supermarket`, `store_counter`, `gym`, `restaurant`, `office`, `parking_lot`. Set sheets: `assets/sheet/sets/<name>.mp4`. A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
    - See `assets/CLAUDE.md` for usage and known rough edges.
-2. Each episode builds its own props and sets. Episode-only items stay in the episode until a second video reuses them.
+2. Each episode uses the shared Sets and Props in `assets/sets/` first and builds only what's missing. Episode-only items stay in the episode until a second video reuses them.
 3. Then scripts and videos, one per tip.
 
 ## Workflow (per episode)
@@ -95,7 +96,7 @@ ulpt/
 ├── CLAUDE.md              # series bible (this file)
 ├── SCRIPTWRITING.md       # script craft principles + pre-draft checklist
 ├── assets/                # reusable across all episodes
-│   ├── CLAUDE.md          # rig usage, known issues
+│   ├── CLAUDE.md          # rig usage, Set list and how to add a Set, known issues
 │   ├── rigs.js            # shared source: frozen roblox STYLE KIT (v1.2.0) + our layer (Kevin and Daniel rigs, faces)
 │   ├── shell.html         # shared page shell
 │   ├── build.py           # build wrapper (shell + rigs.js + scene -> skill build); test_build.py tests it
