@@ -21,7 +21,7 @@ SETS.kevins_car = {
 
   // car-local camera framings for 9:16 (Kevin's head at about [1.6, 6.3, -.9]). Both sit on the driver's side (+x) looking across, so the wheel is screen-left and his face shows
   shots: {
-    windshield: { pos: [7.5, 6.6, 13], look: [1.0, 5.2, -1] },   // 3/4 from the front driver's corner, over the hood, through the glass
+    windshield: { pos: [7, 6.6, 13], look: [2.4, 5.2, -1] },    // 3/4 from the front driver's corner, over the hood, through the glass
     side: { pos: [13.5, 6.4, 4], look: [1.6, 5.3, -.4] },         // through the rolled-down driver's window, from slightly ahead
   },
   frame(camera, car, name) {
@@ -80,7 +80,7 @@ SETS.kevins_car = {
     for (const x of [DX, -DX]) { add(root, block(2.3, .75, 2.1, { r: .25 }), seat, x, FLOOR + 1.1, -.55); add(root, block(2.3, 3.0, .55, { r: .25 }), seat, x, FLOOR + 2.8, -1.9, -8); add(root, block(1.3, .7, .45, { r: .2 }), seat, x, FLOOR + 4.7, -2.15, -8); }
     add(root, block(1.2, .35, 3.2, { r: .12 }), dash, 0, FLOOR + .9, .2);                            // centre console
     add(root, block(6.4, .7, 1.8, { r: .25 }), seat, 0, FLOOR + 1.0, -3.2); add(root, block(6.4, 2.4, .5, { r: .25 }), seat, 0, FLOOR + 2.5, -4.0, -6);
-    add(root, block(.55, .5, .1, { r: .06 }), '#d8d4c4', DX + .1, FLOOR + 2.3, -2.15, -8, 0, 10);               // duct-tape patch on the driver's seat
+    add(root, block(.55, .5, .1, { r: .06 }), '#d8d4c4', DX + .1, FLOOR + 2.3, -2.15, -8, 0, -10);               // duct-tape patch on the driver's seat
     // cabin: pillars and roof (open driver's window, glass elsewhere)
     for (const x of [-1, 1]) {
       add(root, block(.32, 3.8, .32, { r: .12 }), trim, x * 3.25, (BELT + ROOF) / 2 + .05, 2.15, -24);   // A pillars, raked back
