@@ -43,11 +43,25 @@ Animated short-form video series. Each video is a script explaining one "unethic
 3. Then scripts and videos, one per tip.
 
 ## Workflow (per episode)
-1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration, captions) and the tagged `vo-elevenlabs.txt`. Revise with the user until approved.
+1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration, captions) and the tagged `vo-elevenlabs.txt` (tags: `docs/elevenlabs.md`). Revise with the user until approved.
 2. **Animate + draft voiceover:** run `/animation-skills:roblox` in the episode's `scene/`, writing only a scene script (`scene.js`) and its spec (with `"scene": "scene.js"`). Never copy the rigs or the template into the episode. Build with the wrapper: `python3 ../../../assets/build.py <spec.json>` (same flags as the skill's build, e.g. `--snap`). The draft voiceover (Kokoro) exists only to time the animation and captions. Claude does not call the ElevenLabs MCP.
 3. **Review:** the user watches the render and approves or asks for changes (script, animation, or both).
 4. **Final voiceover (user, manual):** after approval, the user generates the final voice in ElevenLabs from `vo-elevenlabs.txt` and drops it at `scene/audio/vo.wav`.
 5. **Re-time and final render:** re-run word timings on the final `vo.wav`, update caption and beat timings to match, and render the final video.
+
+### Episode stages
+Each episode's `CLAUDE.md` opens with `Status: <stage>` plus a short note (what's waiting, on whom). Update it whenever the episode moves to another stage.
+
+| Stage | Meaning | Next step |
+|---|---|---|
+| `scripting` | `script.md` and `vo-elevenlabs.txt` drafted or in revision | User approves the script |
+| `script-approved` | Script locked | Claude builds the scene with the Kokoro draft voice |
+| `animating` | Scene in progress or in review with the user | User approves the render |
+| `awaiting-final-vo` | Animation approved | User drops the ElevenLabs take at `scene/audio/vo.wav` |
+| `final-render` | Final `vo.wav` is in | Claude re-times captions and beats, renders and muxes `final.mp4` |
+| `done` | `final.mp4` delivered | — |
+
+A change request sends the episode back to the earliest stage it touches: a script change goes back to `scripting`, an animation-only change to `animating`.
 
 ## Open questions
 - Fixed sign-off or catchphrase, if any. For now each episode picks its ending: a loop or a share line ("Send this to someone who...").
@@ -59,28 +73,8 @@ Animated short-form video series. Each video is a script explaining one "unethic
 - Planned ElevenLabs voice: Lazarus Liew - Southeast Asian English (`voice_id` `yEgon8WYkQ5wZh49byZr`), model `eleven_v4`.
 - Output goes to `audio/vo.wav` in the episode's `scene/`. Convert the final take with `ffmpeg -i <take> -ac 1 -ar 44100 audio/vo.wav` if needed. The final file replaces the draft, so timings must be re-run.
 - The roblox build renders a silent mp4. Add the voice afterwards: `ffmpeg -i video.mp4 -i audio/vo.wav -c:v copy -c:a aac -shortest final.mp4`.
+- ElevenLabs audio tags (v3/v4) for `vo-elevenlabs.txt`: see `docs/elevenlabs.md`.
 
-### ElevenLabs audio tags (v3/v4)
-These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. Inline in square brackets. Source: ElevenLabs docs (Eleven v3 prompting guide, audio tags help page). Tags are examples, not a fixed list. Test before relying on one.
-- **Models:** `eleven_v4` (recommended), `eleven_v3`, `eleven_v4_turbo`.
-- **Tone for Kevin:** a flat take with no tags may sound boring. Keep the delivery serious, and use a tag (`[sarcastic]`, `[mischievously]`, `[slowly]`, or your own) only on punchlines. Listen to each take.
-- **Common tags** (from the ElevenLabs MCP's `eleven_v4` model guide). Tags are free-form words, placed right before the words they color, and a tag holds until the next one. Stack tags for layered emotion (`[sad] [whispers] ...`). Describe how the line is *spoken*, not what the speaker does. Plain words, no hyphens.
-  - **Emotion:** `[excited]`, `[happy]`, `[sad]`, `[angry]`, `[nervous]`, `[curious]`, `[sarcastic]`, `[surprised]`, `[tired]`, `[warmly]`
-  - **Delivery:** `[whispers]`, `[shouting]`, `[softly]`, `[dramatically]`, `[mischievously]`, `[cautiously]`, `[slowly]`
-  - **Voice quality:** `[deep voice]`, `[high voice]`, `[raspy]`, `[breathless]`, `[trembling voice]`, `[childlike voice]`, `[elderly voice]`
-  - **Non-verbal:** `[laughs]`, `[laughs harder]`, `[chuckles]`, `[giggles]`, `[sighs]`, `[exhales]`, `[gasps]`, `[clears throat]`, `[crying]`, `[snorts]`
-  - **Pauses:** `[short pause]`, `[pause]`, `[long pause]`
-  - **Dialogue timing:** `[interrupting]`, `[jumping in]`, `[overlapping]` (not needed: Kevin is the only voice)
-  - **Sound effects, accents, singing** (only on request): `[applause]`, `[clapping]`, `[gunshot]`, `[explosion]`, `[swallows]`, `[gulps]`; `[strong X accent]`; `[singing]`
-  - The list is a starting point, not a limit. Write your own tag when none fits (for example `[dryly]` or `[deadpan]`), as long as it describes how the line is spoken. A flat read can also go untagged, carried by punctuation and the voice.
-- **Reactions:** `[sighs]`, `[exhales]`, `[clears throat]`, `[chuckles]`.
-- **Pauses:** `[pause]`, `[short pause]`, `[long pause]`. SSML `<break>` tags are NOT supported on v3/v4. Ellipses (`...`) add weight, dashes add a short pause, CAPITALS add emphasis.
-- **Rules:**
-  - Pick a voice that already sounds deadpan. Tags can't force a delivery the voice doesn't have.
-  - Tags must describe something audible. No `[music]`, `[standing]` and the like.
-  - Use few tags. A mismatched tag can get read aloud, so listen to each take.
-  - ElevenLabs sound-effect tags (`[gunshot]`, `[applause]`, `[explosion]`) are not for our foley. Sound effects are not planned for now.
-  - Settings: `eleven_v4` and `eleven_v3` have no `speed` setting. Pace with `[slowly]` and `[pause]`. Tone changes go in tags, not `voice_settings`.
 
 ## Environment (roblox setup)
 - Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Don't run its `build.py` directly: build through `assets/build.py <spec.json>`, which pastes the shared rigs and the spec's scene into one page and then runs the skill's build. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode. The wrapper is pinned to skill v1.2.0 and stops if the frozen STYLE KIT in `assets/rigs.js` was edited.
@@ -94,6 +88,11 @@ These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. In
 ulpt/
 ├── CLAUDE.md              # series bible (this file)
 ├── SCRIPTWRITING.md       # script craft principles + pre-draft checklist
+├── CONTEXT.md             # domain glossary (Rig, Set, Prop, Grip, Bit...)
+├── docs/
+│   ├── adr/               # architecture decision records (0001 rig source, 0002 Sets and Props)
+│   ├── agents/            # issue tracker, triage labels, domain-doc conventions
+│   └── elevenlabs.md      # ElevenLabs audio tags for vo-elevenlabs.txt
 ├── assets/                # reusable across all episodes
 │   ├── CLAUDE.md          # rig usage, Set list and how to add a Set, known issues
 │   ├── rigs.js            # shared source: frozen roblox STYLE KIT (v1.2.0) + our layer (Kevin and Daniel rigs, faces)

@@ -1,5 +1,7 @@
 # 01: Airplane Mode
 
+Status: `scripting` (the script will be rewritten; no scene yet).
+
 ULPT: if you're stuck on an annoying call, put your phone on airplane mode instead of just hanging up. The other person sees "call failed" instead of "call ended".
 
 ## Decisions (from user)
