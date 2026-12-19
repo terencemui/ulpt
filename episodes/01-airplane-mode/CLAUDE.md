@@ -1,14 +1,15 @@
 # 01: Airplane Mode
 
-Status: `scripting` (the script will be rewritten; no scene yet).
+Status: `script-approved` (Version A locked 2026-12-19; next: Claude builds the scene with the Kokoro draft voice.)
 
 ULPT: if you're stuck on an annoying call, put your phone on airplane mode instead of just hanging up. The other person sees "call failed" instead of "call ended".
 
 ## Decisions (from user)
 - Caller is never shown: phone screens only, no Daniel needed.
 - Kevin wins clean, no twist. Story-led, little explaining.
-- Must-haves: "Call Failed" vs "Call Ended" screen close-up; deadpan "I'm not rude. My signal is."
-- Script is the old episode 02's v6 take ("Rule One, Rule Two, Rule Three"). Earlier takes and their scenes were deleted, so the script's references to v4 are history only.
+- Must-haves: "Call Failed" vs "Call Ended" screen close-up; deadpan "You're not rude. Your signal is." (second person per series rules)
+- Script is the Version A rewrite (2026-12-19) of the "Rule One, Two, Three" take, picked over a Daniel-twist version. Caller is his aunt, off screen.
+- Four f-bombs: user asked to keep them, over the series' 1-3 guide.
 - Tip is unverified across phones: keep it as Kevin's confident claim. Use a generic phone UI, no real app branding.
 
 ## Files
