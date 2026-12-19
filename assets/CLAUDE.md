@@ -40,15 +40,15 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Kevin: faded sage green hoodie (`#8fa58c`), blue lanyard and badge, short black hair, plain off-white sneakers.
 - Daniel: red athletic tee, widened torso and arms, spiky hair, sunglasses up on his head, black and neon sneakers. `daniel.shaker` sits on his right Grip. It stands upright when the forearm points forwards (`armR: [10, 8, 80]`). Hide it with `daniel.shaker.visible = false`.
 - Grips: every Rig has `K.gripL` and `K.gripR`, one in each fist, riding the forearm through every Pose. Put an item in one with `hold(K.gripR, phone)` (it drops whatever was there; `hold(grip, null)` empties it). Same orientation on every hand: the item's +y points out of the front of the fist, so it stands upright when the forearm points forwards. Two-handed holds are up to the scene. `hold` clears everything on the Grip, so putting something in Daniel's right hand drops the shaker; put it back with `hold(daniel.gripR, daniel.shaker)` (`visible` alone won't). Daniel's arms are scaled 1.08, so a held item looks 8% bigger on him.
-- Kit override (face edge): wraps `makeKid` so hair, hats and kit glasses don't cast shadows, so the hair's noisy shadow edge no longer shows on the side of the head in profile. The head still casts.
-- Faces added to `FACES`: `deadpan`, `smug`, `panicked`, `frozen`, `angry`, `squint` (Kevin) and `smirk`, `annoyed` (Daniel, `annoyed` for when Kevin beats him). `panicked` is a wide-eyed clenched grimace glancing away, so it no longer copies the kit's yelling `scared`. Every kit face still works.
+- Kit override (face edge): wraps `makeKid` so hair, hats and kit glasses don't cast shadows, which keeps a noisy hair-shadow edge off the side of the head in profile. The head still casts.
+- Faces added to `FACES`: `deadpan`, `smug`, `panicked`, `frozen`, `angry`, `squint` (Kevin) and `smirk`, `annoyed` (Daniel, `annoyed` for when Kevin beats him). `panicked` is a wide-eyed clenched grimace glancing away, distinct from the kit's yelling `scared`. Every kit face still works.
 - `squint` uses a new eye type, `eyes: 'squint'` (two narrow slits). The kit draws no eyes for a type it doesn't know, so our layer wraps `faceTexture` and paints the slits on top.
 
 ## Known rough edges
 - Daniel's sunglasses are only seen from the front or 3/4. From the side they're a sliver.
 - The skill's `build.py` renders 4.4 s plus the spec's `hold`. For a 30-45 s episode, set `hold` (for example `"hold": 35`).
 - A syntax error or a throw at load in any `sets/*.js` gives a silent blank render, not a failed build. If a render comes out empty, check the Set files first.
-- Left and right: with an object's nose (or a Rig's face) towards +z, its own left is +x. Getting this backwards is why Kevin's car was first built right-hand drive.
+- Left and right: with an object's nose (or a Rig's face) towards +z, its own left is +x. It's easy to get backwards (it flips a car to right-hand drive), so check it.
 - Limits left in the v1 Sets (fix when an episode needs it):
   - `phone`: the screen text is fixed to episode 01 wording ("UNKNOWN", "40 MISSED CALLS", fixed chat lines). It's marked with a `shortcut:` comment; add a text option for the next episode that needs different words.
   - `gym`: the mirror reflects nothing, so a mirror beat shows Daniel's back. A face-on mirror selfie needs a fake reflection, such as a second Daniel behind the glass.

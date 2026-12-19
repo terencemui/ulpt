@@ -1,6 +1,6 @@
 # ULPT: Unethical Life Pro Tips (Kevin)
 
-Animated short-form video series. Each video is a script explaining one "unethical life pro tip", in the spirit of r/UnethicalLifeProTips, delivered by Kevin. Animations are made in code with three.js via `/animation-skills:roblox`. Roblox style only: every asset and episode uses it.
+Animated short-form video series. Each video is a script explaining one "unethical life pro tip", in the spirit of r/UnethicalLifeProTips, acted out by Kevin and narrated in the second person ("you"). Animations are made in code with three.js via `/animation-skills:roblox`. Roblox style only: every asset and episode uses it.
 
 ## Main character: Kevin
 - 30-year-old Asian man.
@@ -9,7 +9,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 - Frugality is his own quirk. It is not tied to his ethnicity. No ethnic stereotypes in design, voice, or jokes.
 - **Look:** faded sage green hoodie, free conference lanyard, short black hair, plain sneakers. Slightly worn but proud. Drives a beat-up car.
 - **Expressions:** smug, deadpan, panicked, frozen, angry, squint.
-- **Voice:** first-person deadpan narrator, in the style of a serious tutorial.
+- **Voice:** deadpan narrator in the second person, present tense, in the style of a serious tutorial. The narration tells the viewer what "you" do ("You open his banking app."), and Kevin on screen is "you". Never "I".
 
 ## Antagonist: Daniel
 - Also Asian. Kevin's rival and foil.
@@ -20,18 +20,18 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Cast and narration rules
 - Cast so far: Kevin and Daniel only. No supporting cast yet; characters outside this pair stay off screen unless a script needs them.
-- Characters never speak. Kevin's voiceover carries the story, and captions are 1-3 words.
+- Characters never speak. The second-person voiceover carries the story, and captions are 1-3 words. What others say is reported in the narration ("He says, see?").
 - Silent beats are fine and often funnier than narrating them.
 
 ## Tone
 - **Profanity:** light swearing (around 1-3 f-bombs per video) is allowed in the narration. **On-screen captions must always censor it** with an asterisk: `F*CK`, `F*CKING`, `F*CKED`, never the full word. `script.md` and caption text use the censored form. `vo-elevenlabs.txt` and `script.json` (used for word timing against the audio) keep the real spelling so the voice says it. When matching caption timings to words, map `F*CKING` to the spoken "fucking".
 - Slightly humorous and tongue-in-cheek, but the advice itself is delivered seriously.
 - Tips are **petty and gray-area**: legal but sneaky. Loopholes, free samples, return policies, haggling, and similar. Nothing illegal, harmful, or fraudulent. This keeps the channel monetizable and platform-safe.
-- When a tip edges toward real wrongdoing (for example, leaving a note after a bump), keep the damage a tiny, obviously cartoon tap and let Kevin's serious framing be the joke. No real-world how-to detail.
+- When a tip edges toward real wrongdoing (for example, leaving a note after a bump), keep the damage a tiny, obviously cartoon tap and let the narration's serious framing be the joke. No real-world how-to detail.
 
 ## Video format
-- Vertical 9:16, (aim for about 30-45), one tip per video. Check the length against the final ElevenLabs take, not the Kokoro draft: ElevenLabs runs about 30% slower than the draft, so write roughly 150 words and add extra narration lines (not silent padding) if the take comes in short.
-- Structure: hook, the tip, a funny payoff. No running savings tally.
+- Vertical 9:16, (aim for about 30-45 seconds), one tip per video. Check the length against the final ElevenLabs take, not the Kokoro draft: ElevenLabs runs about 30% slower than the draft, so write roughly 150 words and add extra narration lines (not silent padding) if the take comes in short.
+- Structure: hook, the tip, a funny payoff, then an ending that either loops or closes on a share line (see `SCRIPTWRITING.md`; neither is preferred). No running savings tally.
 - Style: Roblox-type blocky 3D (soft rounded plastic people, simple drawn faces, bright clean sets, big clear poses, 1-3 word white captions with a dark outline, timed to voiceover). Silly, never scary. No Roblox logos, avatars or game names.
 
 ## Production plan
@@ -50,11 +50,11 @@ Animated short-form video series. Each video is a script explaining one "unethic
 5. **Re-time and final render:** re-run word timings on the final `vo.wav`, update caption and beat timings to match, and render the final video.
 
 ## Open questions
-- Fixed sign-off or catchphrase, if any.
+- Fixed sign-off or catchphrase, if any. For now each episode picks its ending: a loop or a share line ("Send this to someone who...").
 - Does the series need a supporting cast beyond Kevin and Daniel?
 
 ## Voiceover
-- **Draft voice (Claude):** a Kokoro voice, used only to time the animation and captions. The roblox skill has no voice tool. The kit's Kokoro script is `skills/stick-figure/engine/tools/tts_kokoro.py`. Needs `kokoro-onnx`, `scipy` and `soundfile`, which are not installed yet (see Environment).
+- **Draft voice (Claude):** a Kokoro voice, used only to time the animation and captions. The roblox skill has no voice tool. The kit's Kokoro script is `skills/stick-figure/engine/tools/tts_kokoro.py`. Its packages (`kokoro-onnx`, `scipy`, `soundfile`) are installed in `ulpt/.venv` (see Environment).
 - **Final voice (user, manual):** the user generates it in ElevenLabs from `vo-elevenlabs.txt` after approving the animation. Claude does not call the ElevenLabs MCP for this series, unless the user asks.
 - Planned ElevenLabs voice: Lazarus Liew - Southeast Asian English (`voice_id` `yEgon8WYkQ5wZh49byZr`), model `eleven_v4`.
 - Output goes to `audio/vo.wav` in the episode's `scene/`. Convert the final take with `ffmpeg -i <take> -ac 1 -ar 44100 audio/vo.wav` if needed. The final file replaces the draft, so timings must be re-run.
@@ -63,8 +63,8 @@ Animated short-form video series. Each video is a script explaining one "unethic
 ### ElevenLabs audio tags (v3/v4)
 These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. Inline in square brackets. Source: ElevenLabs docs (Eleven v3 prompting guide, audio tags help page). Tags are examples, not a fixed list. Test before relying on one.
 - **Models:** `eleven_v4` (recommended), `eleven_v3`, `eleven_v4_turbo`.
-- **Tone for Kevin:** a flat take with no tags may sound boring. Keep the delivery serious, and use an official tag (`[sarcastic]`, `[mischievously]`, `[slowly]`) only on punchlines. Listen to each take.
-- **Full tag list** (from the ElevenLabs MCP's `eleven_v4` model guide). Tags are free-form words, placed right before the words they color, and a tag holds until the next one. Stack tags for layered emotion (`[sad] [whispers] ...`). Describe how the line is *spoken*, not what the speaker does. Plain words, no hyphens.
+- **Tone for Kevin:** a flat take with no tags may sound boring. Keep the delivery serious, and use a tag (`[sarcastic]`, `[mischievously]`, `[slowly]`, or your own) only on punchlines. Listen to each take.
+- **Common tags** (from the ElevenLabs MCP's `eleven_v4` model guide). Tags are free-form words, placed right before the words they color, and a tag holds until the next one. Stack tags for layered emotion (`[sad] [whispers] ...`). Describe how the line is *spoken*, not what the speaker does. Plain words, no hyphens.
   - **Emotion:** `[excited]`, `[happy]`, `[sad]`, `[angry]`, `[nervous]`, `[curious]`, `[sarcastic]`, `[surprised]`, `[tired]`, `[warmly]`
   - **Delivery:** `[whispers]`, `[shouting]`, `[softly]`, `[dramatically]`, `[mischievously]`, `[cautiously]`, `[slowly]`
   - **Voice quality:** `[deep voice]`, `[high voice]`, `[raspy]`, `[breathless]`, `[trembling voice]`, `[childlike voice]`, `[elderly voice]`
@@ -72,7 +72,7 @@ These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. In
   - **Pauses:** `[short pause]`, `[pause]`, `[long pause]`
   - **Dialogue timing:** `[interrupting]`, `[jumping in]`, `[overlapping]` (not needed: Kevin is the only voice)
   - **Sound effects, accents, singing** (only on request): `[applause]`, `[clapping]`, `[gunshot]`, `[explosion]`, `[swallows]`, `[gulps]`; `[strong X accent]`; `[singing]`
-  - **Only use tags from this list.** Do not invent tags (no `[deadpan]`, `[smug]`, `[dryly]` and the like). For a flat read, leave the tag off and let punctuation and the voice carry it.
+  - The list is a starting point, not a limit. Write your own tag when none fits (for example `[dryly]` or `[deadpan]`), as long as it describes how the line is spoken. A flat read can also go untagged, carried by punctuation and the voice.
 - **Reactions:** `[sighs]`, `[exhales]`, `[clears throat]`, `[chuckles]`.
 - **Pauses:** `[pause]`, `[short pause]`, `[long pause]`. SSML `<break>` tags are NOT supported on v3/v4. Ellipses (`...`) add weight, dashes add a short pause, CAPITALS add emphasis.
 - **Rules:**
@@ -85,10 +85,9 @@ These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. In
 ## Environment (roblox setup)
 - Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Don't run its `build.py` directly: build through `assets/build.py <spec.json>`, which pastes the shared rigs and the spec's scene into one page and then runs the skill's build. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode. The wrapper is pinned to skill v1.2.0 and stops if the frozen STYLE KIT in `assets/rigs.js` was edited.
 - Skill kit: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/kit`. Node packages, Playwright Chromium and the word-timing model (Parakeet) are installed there. Rendering works.
-- **Python lives in `ulpt/.venv`** (Python 3.12, numpy + sherpa-onnx only). Use it as the skill's `$PY`: the skill's default `$KIT/.venv` does not exist and must not be created.
+- **Python lives in `ulpt/.venv`** (Python 3.12: numpy, sherpa-onnx, and the draft-voice packages kokoro-onnx, scipy, soundfile). Use it as the skill's `$PY`: the skill's default `$KIT/.venv` does not exist and must not be created.
   - Word timings: `.venv/bin/python "$KIT/words.py" audio/vo.wav script.json` (tested on the model's sample audio). `captions.py` needs no packages.
-  - Not installed yet: `kokoro-onnx`, `scipy`, `soundfile`. They are needed for the draft voice.
-- The draft voice needs the kit's Kokoro voice. Prefer installing its packages into `ulpt/.venv` over running `setup.sh --voice`, which would create `kit/.venv`.
+- The draft voice needs the kit's Kokoro voice. Its packages are in `ulpt/.venv`; don't run `setup.sh --voice`, which would create `kit/.venv`.
 
 ## Directory structure
 ```

@@ -1,6 +1,6 @@
 # ULPT
 
-An animated short-form series in which Kevin explains one "unethical life pro tip" per video. This glossary covers the characters and the building blocks used to animate them.
+An animated short-form series in which Kevin acts out one "unethical life pro tip" per video while a second-person voiceover ("you") walks the viewer through it. This glossary covers the characters and the building blocks used to animate them.
 
 ## Characters
 
