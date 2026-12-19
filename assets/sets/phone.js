@@ -1,6 +1,7 @@
 // Phone Prop (T06): a plain generic phone for a Grip, with screens a scene switches by name. No emoji, no real app branding.
-//   const phone = hold(kevin.gripR, SETS.phone.makePhone('incoming'));   phone.setScreen('call_failed');
-// Screen copy is fixed (caller UNKNOWN, 47:00, 40 missed calls...). shortcut: no per-episode text, add a text option when a second episode needs other words.
+//   const phone = hold(kevin.gripR, SETS.phone.makePhone('incoming', { caller: 'AUNTIE' }));   phone.setScreen('call_failed');
+// Screen words: the optional second argument overrides SETS.phone.TEXT (caller, timer, missed, chat...); the phone keeps it for later
+// setScreen calls, and setScreen(name, text) swaps it. Each distinct screen + text is painted once and shared.
 // The screen is on the phone's -z face, so it faces the holder when the forearm points forwards (it faces him in every Grip).
 // SETS.phone.SCREENS lists the names. make(scene) is the Set sheet's showcase (Kevin with it in hand, at his ear and at arm's length,
 // plus a board of every screen); episodes call makePhone. Tested holds (the showcase below; tilt = the phone's rotation in degrees, at = its position, both in the Grip):
@@ -8,26 +9,33 @@
 //   arm's length, held up in front of his face, screen to him: armL [100, -24, 4], lean -8, head [-4, 0, 0], rotation [28, -50, 10], position [-.05, .37, .14].
 //   at the ear, screen flat against the side of his head: armR [87, -15, 123], head [0, 0, -6], rotation [-57, 75, 163], position [-.42, -.09, -.06].
 SETS.phone = {
-  SCREENS: ['off', 'incoming', 'call_ended', 'call_failed', 'airplane_off', 'airplane_on', 'missed_calls', 'notification', 'chat'],
+  SCREENS: ['off', 'incoming', 'in_call', 'call_ended', 'call_failed', 'airplane_off', 'airplane_on', 'missed_calls', 'notification', 'chat'],
+  // the default words; an episode overrides any of them per phone. chat: [text, mine] bubbles, top to bottom, '\n' for a second line
+  TEXT: {
+    caller: 'UNKNOWN', clock: '12:47', timer: '47:00', day: 'TUESDAY', missed: '40', missedRow: 'MISSED CALL', note: ['ONE MORE', 'THING...'],
+    chat: [['ONE LAST THING', 0], ['HELLO??', 0], ['ARE YOU THERE', 0], ['NO SIGNAL', 1], ['CALL ME BACK', 0]],
+  },
   SIZE: [.62, 1.18, .12],   // width, height, depth in world units (a fist is .82 wide)
 
-  makePhone(screen = 'off') {
+  makePhone(screen = 'off', text = {}) {
     const P = SETS.phone, [w, h, d] = P.SIZE, g = new THREE.Group();
     add(g, block(w, h, d, { r: .08 }), '#2b2e36');
     add(g, block(.2, .2, .03, { r: .05 }), '#3d414b', -.15, .4, d / 2 + .01);   // camera bump on the back
-    const scr = add(g, once('phone-glass', () => new THREE.PlaneGeometry(w - .07, h - .08)), P.screen(screen), 0, 0, -d / 2 - .006, 0, 180, 0);
+    const scr = add(g, once('phone-glass', () => new THREE.PlaneGeometry(w - .07, h - .08)), P.screen(screen, text), 0, 0, -d / 2 - .006, 0, 180, 0);
     scr.castShadow = false;
-    g.setScreen = (name) => { scr.material = P.screen(name); return g; };
+    g.text = text;
+    g.setScreen = (name, txt = g.text) => { g.text = txt; scr.material = P.screen(name, txt); return g; };
     return g;
   },
 
   // the material for one screen, painted once and shared by every phone
-  screen(name) {
+  screen(name, text = {}) {
     if (!SETS.phone.SCREENS.includes(name)) throw new Error(`phone: no screen '${name}'. Screens: ${SETS.phone.SCREENS.join(', ')}`);
-    return once('phone-screen-' + name, () => new THREE.MeshBasicMaterial({ map: paint(480, 920, (c, W, H) => SETS.phone.draw(c, W, H, name)) }));
+    const T = { ...SETS.phone.TEXT, ...text };
+    return once('phone-screen-' + name + JSON.stringify(T), () => new THREE.MeshBasicMaterial({ map: paint(480, 920, (c, W, H) => SETS.phone.draw(c, W, H, name, T)) }));
   },
 
-  draw(c, W, H, name) {
+  draw(c, W, H, name, T = SETS.phone.TEXT) {
     const font = (px, wt = 800) => `${wt} ${px}px "Helvetica Neue", Arial, sans-serif`;
     const text = (s, x, y, px, col = '#ffffff', wt, align = 'center') => { c.font = font(px, wt); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y); };
     const rr = (x, y, w, h, r, col) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = col; c.fill(); };
@@ -40,13 +48,13 @@ SETS.phone = {
       c.lineTo(-1, .42); c.lineTo(-1, .25); c.lineTo(-.12, -.2); c.lineTo(-.12, -.6); c.quadraticCurveTo(-.12, -.95, 0, -1); c.fill(); c.restore();
     };
     const handset = (x, y, s, col, down = false) => {   // a chunky phone-handset glyph; down = hang up
-      c.save(); c.translate(x, y); c.rotate(down ? 135 * D : -45 * D); c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = .34 * s;
+      c.save(); c.translate(x, y + (down ? .22 * s : 0)); c.rotate(down ? 0 : -45 * D); c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = .4 * s;   // down (hang up): lying flat, ends down
       c.beginPath(); c.arc(0, 0, .62 * s, 205 * D, 335 * D); c.stroke();
       for (const k of [-1, 1]) { c.save(); c.rotate(k * 64 * D); rr(-.24 * s, -.86 * s, .48 * s, .36 * s, .12 * s, col); c.restore(); }
       c.restore();
     };
     const status = (airplane = false, col = '#ffffff') => {   // time, signal bars (or a plane), battery
-      text('12:47', 44, 40, 30, col, 700, 'left');
+      text(T.clock, 44, 40, 30, col, 700, 'left');
       if (airplane) plane(W - 140, 40, 15, col);
       else for (let i = 0; i < 4; i++) rr(W - 156 + i * 11, 50 - 8 - i * 5, 7, 8 + i * 5, 2, col);
       c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.roundRect(W - 96, 28, 50, 24, 6); c.stroke(); rr(W - 92, 32, 30, 16, 3, col);
@@ -58,15 +66,19 @@ SETS.phone = {
       case 'off': bg('#121318', '#1b1d24'); c.fillStyle = 'rgba(255,255,255,.06)'; c.beginPath(); c.moveTo(W * .55, 0); c.lineTo(W, 0); c.lineTo(W, H * .35); c.fill(); break;
       case 'incoming':
         bg('#2a3d66', '#141c30'); status();
-        text('INCOMING CALL', W / 2, 150, 34, '#b9c6e4', 700); avatar(320); text('UNKNOWN', W / 2, 480, 64);
+        text('INCOMING CALL', W / 2, 150, 34, '#b9c6e4', 700); avatar(320); text(T.caller, W / 2, 480, 64);
         circle(130, 760, 70, '#ef4444'); handset(130, 760, 56, '#ffffff', true); circle(W - 130, 760, 70, '#22c55e'); handset(W - 130, 760, 56, '#ffffff');
         text('DECLINE', 130, 862, 26, '#ffffff', 700); text('ACCEPT', W - 130, 862, 26, '#ffffff', 700); break;
+      case 'in_call': {
+        bg('#1f3b3a', '#0f1c1f'); status(); avatar(230, 86, '#5f8a86'); text(T.caller, W / 2, 380, 58); text(T.timer, W / 2, 448, 44, '#a7d8cf', 700);
+        [['MUTE', 110], ['KEYPAD', W / 2], ['SPEAKER', W - 110]].forEach(([s, x]) => { circle(x, 580, 52, '#33504e'); text(s, x, 660, 22, '#c9dcd8', 700); });
+        circle(W / 2, 800, 70, '#ef4444'); handset(W / 2, 800, 56, '#ffffff', true); break; }
       case 'call_ended':
-        bg('#2b2f3a', '#16181f'); status(); avatar(250, 80, '#6b7280'); text('UNKNOWN', W / 2, 380, 50, '#d1d5db');
+        bg('#2b2f3a', '#16181f'); status(); avatar(250, 80, '#6b7280'); text(T.caller, W / 2, 380, 50, '#d1d5db');
         rr(40, 470, W - 80, 150, 30, '#ffffff'); text('CALL', W / 2, 515, 64, '#1d2230'); text('ENDED', W / 2, 578, 64, '#1d2230');
-        text('47:00', W / 2, 690, 54, '#9ca3af', 700); circle(W / 2, 810, 62, '#6b7280'); handset(W / 2, 810, 50, '#d1d5db', true); break;
+        text(T.timer, W / 2, 690, 54, '#9ca3af', 700); circle(W / 2, 810, 62, '#6b7280'); handset(W / 2, 810, 50, '#d1d5db', true); break;
       case 'call_failed':
-        bg('#3a1d24', '#1a0e12'); status(); avatar(250, 80, '#7a5a62'); text('UNKNOWN', W / 2, 380, 50, '#e5c7cd');
+        bg('#3a1d24', '#1a0e12'); status(); avatar(250, 80, '#7a5a62'); text(T.caller, W / 2, 380, 50, '#e5c7cd');
         rr(40, 470, W - 80, 150, 30, '#ef4444'); text('CALL', W / 2, 515, 64); text('FAILED', W / 2, 578, 64);
         text('NO SIGNAL', W / 2, 690, 40, '#fca5a5', 700); rr(110, 770, W - 220, 84, 42, '#4b2a31'); text('TRY AGAIN', W / 2, 812, 32, '#ffffff', 700); break;
       case 'airplane_off': case 'airplane_on': {
@@ -78,19 +90,24 @@ SETS.phone = {
         small.forEach(([s, col], i) => { const x = 36 + (i % 2) * ((W - 88) / 2 + 16), y = 440 + Math.floor(i / 2) * 200; rr(x, y, (W - 88) / 2, 180, 36, on && i < 2 ? '#59627a' : col); text(s, x + (W - 88) / 4, y + 90, 32, '#ffffff', 800); });
         break; }
       case 'missed_calls':
-        bg('#4a5a88', '#1f2740'); status(); text('12:47', W / 2, 165, 120, '#ffffff', 300); text('TUESDAY', W / 2, 250, 30, '#d7def0', 700);
-        rr(28, 300, W - 56, 170, 30, '#ef4444'); text('40', W / 2, 365, 84); text('MISSED CALLS', W / 2, 430, 36, '#ffffff', 800);
+        bg('#4a5a88', '#1f2740'); status(); text(T.clock, W / 2, 165, 120, '#ffffff', 300); text(T.day, W / 2, 250, 30, '#d7def0', 700);
+        rr(28, 300, W - 56, 170, 30, '#ef4444'); text(T.missed, W / 2, 365, 84); text('MISSED CALLS', W / 2, 430, 36, '#ffffff', 800);
         for (let i = 0; i < 4; i++) rr(28, 495 + i * 104, W - 56, 92, 26, `rgba(255,255,255,${.92 - i * .14})`);
-        for (let i = 0; i < 4; i++) { text('MISSED CALL', 56, 541 + i * 104, 32, '#1d2230', 800, 'left'); text(['NOW', '1M', '2M', '3M'][i], W - 56, 541 + i * 104, 24, '#6b7280', 700, 'right'); } break;
+        for (let i = 0; i < 4; i++) { text(T.missedRow, 56, 541 + i * 104, 32, '#1d2230', 800, 'left'); text(['NOW', '1M', '2M', '3M'][i], W - 56, 541 + i * 104, 24, '#6b7280', 700, 'right'); } break;
       case 'notification':
         bg('#6fa8dc', '#3c6e9e'); status(); tiles(330);
         c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.roundRect(28, 92, W - 56, 196, 30); c.fill();
         rr(24, 84, W - 48, 196, 30, '#ffffff'); rr(52, 112, 44, 44, 12, '#22c55e'); text('MESSAGE', 112, 134, 26, '#6b7280', 700, 'left'); text('NOW', W - 52, 134, 24, '#9ca3af', 700, 'right');
-        text('ONE MORE', 52, 196, 48, '#1d2230', 800, 'left'); text('THING...', 52, 248, 48, '#1d2230', 800, 'left'); break;
+        text(T.note[0], 52, 196, 48, '#1d2230', 800, 'left'); text(T.note[1] || '', 52, 248, 48, '#1d2230', 800, 'left'); break;
       case 'chat': {
-        bg('#f3f4f6', '#e5e7eb'); rr(0, 0, W, 170, 0, '#ffffff'); status(false, '#1d2230'); circle(80, 118, 34, '#8a93a6'); text('UNKNOWN', 132, 118, 36, '#1d2230', 800, 'left');
-        const bubble = (y, s, mine) => { c.font = font(36); const bw = c.measureText(s).width + 56, x = mine ? W - 28 - bw : 28; rr(x, y, bw, 78, 39, mine ? '#3b82f6' : '#ffffff'); text(s, x + bw / 2, y + 40, 36, mine ? '#ffffff' : '#1d2230'); };
-        bubble(210, 'ONE LAST THING', false); bubble(310, 'HELLO??', false); bubble(410, 'ARE YOU THERE', false); bubble(510, 'NO SIGNAL', true); bubble(610, 'CALL ME BACK', false);
+        bg('#f3f4f6', '#e5e7eb'); rr(0, 0, W, 170, 0, '#ffffff'); status(false, '#1d2230'); circle(80, 118, 34, '#8a93a6'); text(T.caller, 132, 118, 36, '#1d2230', 800, 'left');
+        // one bubble per [text, mine]; '\n' splits a bubble into lines. Returns the y under it
+        const bubble = (y, s, mine) => {
+          const lines = s.split('\n'); c.font = font(36); const bw = Math.max(...lines.map((l) => c.measureText(l).width)) + 56, bh = 78 + (lines.length - 1) * 46, x = mine ? W - 28 - bw : 28;
+          rr(x, y, bw, bh, 39, mine ? '#3b82f6' : '#ffffff'); lines.forEach((l, i) => text(l, x + bw / 2, y + 40 + i * 46, 36, mine ? '#ffffff' : '#1d2230'));
+          return y + bh + 22;
+        };
+        T.chat.reduce((y, [s, mine]) => bubble(y, s, mine), 210);
         rr(28, H - 110, W - 56, 76, 38, '#ffffff'); text('Message', 64, H - 72, 30, '#9ca3af', 500, 'left'); break; }
     }
   },
@@ -110,7 +127,7 @@ SETS.phone = {
       pose(K, { ...POSES.stand(0), ...s.pose, x: s.x, z: 1 });
     }
     const board = group(scene, 0, LIFT, -7), gx = .95, gy = 1.62;
-    add(board, block(3.3, 5.3, .2, { r: .1 }), '#ffffff', 0, 3.85, -.2);
+    add(board, block(3.3, 6.7, .2, { r: .1 }), '#ffffff', 0, 3.0, -.2);   // four rows of three
     for (const x of [-1.2, 1.2]) add(board, block(.22, 1.4 + LIFT, .22, { r: .06 }), '#d6d0c4', x, (1.4 - LIFT) / 2, -.2);
     P.SCREENS.forEach((name, i) => {
       const ph = P.makePhone(name); ph.rotation.y = Math.PI;   // screen to the front
@@ -122,5 +139,5 @@ SETS.phone = {
   prop: true,
   cast: [[-2.3, -3], [2.3, -3]],
   orbit: { look: [0, 5, -2], dist: 25, y: 7, arc: 40 },
-  shot: { pos: [0, 8.45, .2], look: [0, 8.45, -7] },
+  shot: { pos: [0, 7.6, 2.2], look: [0, 7.6, -7] },
 };

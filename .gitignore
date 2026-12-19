@@ -6,3 +6,7 @@ episodes/*/out/
 *.snaps/
 __pycache__/
 .claude/worktrees/
+# Kokoro draft-voice intermediates (vo.wav and vo.words.json are kept)
+episodes/*/scene/audio/line_*.wav
+episodes/*/scene/audio/vo_kokoro.wav
+episodes/*/scene/audio/lines.json

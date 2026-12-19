@@ -13,6 +13,21 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - Tests: `python3 -m unittest assets/test_build.py` from the repo root (assembly, kit guard, Set specs, and `--snap` smoke builds of the Character sheet and the placeholder Set sheet; about 10 s).
 - Promote an episode-only Prop or Bit into `rigs.js` only when a second episode reuses it. Exception (ADR 0002): the Sets and Props of T06–T14 are built ahead into `sets/`.
 
+## Roblox skill: what still applies
+`/animation-skills:roblox`'s `SKILL.md` is written for its lava demo. Here is how it maps onto this repo.
+- **Still in force as written:**
+  - Its scene rules. Build people, props and effects once, outside `renderAt`, and call `makeStage()` once. `renderAt(t)` poses, moves, sets the camera, calls `stage.render()` and then draws the captions. Everything is a function of `t` only (no `Math.random()`, clocks or last-frame state; use `rng(seed)` at set-up). Units are studs: a kid is 5.2 tall, stands on y 0 and faces +z. Angles are in degrees.
+  - Its toolbox reference (People, Animals, Places and props, Effects, Words/camera/shapes), because `rigs.js` holds its STYLE KIT unchanged.
+  - Its "What makes the style" and "Taste" sections. The pop-into-blocks `oof` is optional here.
+- **Every `scene.js` must end with the skill's last two lines**: `window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));` then `renderAt(window.__hfThreeTime || 0);`. `shell.html` doesn't add them (see `sheet.scene.js`).
+- **Same, but run through the wrapper:** `--snap` stills first, `hold` and `out`, and the sheet check (faces and captions inside the red frame, nothing covering a face). The check covers Kevin, Daniel and every caption.
+- **Replaced or ignored:**
+  - Its build command and copying `template.html` (use `build.py` with `"scene"`, above).
+  - Its "First use" setup (the kit is installed, and Python is `ulpt/.venv`).
+  - Its three-caption Step 1 (ULPT uses many 1-3 word captions timed to the voiceover).
+  - Its "hand over the mp4" step (ULPT muxes the voice and follows the episode stages in the root `CLAUDE.md`).
+  - The lava spec fields `lines`, `oof`, `board`, `hoodie`, `beanie` and its timeline. Custom spec fields still reach the scene as `SPEC.<field>`.
+
 ## Sets and the Set sheet
 - Each Set or Prop is one file, `sets/<name>.js`, that registers `SETS.<name> = { make(scene), ... }`. `build.py` pastes every `sets/*.js` in after `rigs.js`, so every episode can call `SETS.<name>.make(scene)`. A Set file only registers; it builds nothing until `make` is called.
 - Set sheet: `setsheet.scene.js` shows one Set or Prop, picked by the spec's `"set"`: a slow orbit for 6 s, then the 9:16 episode framing to the end, with Kevin (deadpan) and Daniel (smirk) standing in it for scale. The skill prints `note: ignoring unknown spec fields: set`; that's expected, the field still reaches the page.
@@ -26,7 +41,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - A Set or Prop change counts as done only once the user approves its re-rendered Set sheet.
 - `placeholder` is the kit's `makeRoom`, kept as the example to copy.
 - `apartment` (T08): Kevin's apartment, the kit's room made smaller and sparse: worn couch (left), cheap desk with laptop and chair (right), one window, cardboard-box side table. Couch seat y 1.6 at x -4.4; desk top y 2.36 at x 4.8; back wall z -9.
-- `phone` (Prop): `hold(K.gripR, SETS.phone.makePhone('incoming'))`, then `phone.setScreen(name)`; names in `SETS.phone.SCREENS`. The screen faces the holder; turn it to camera with `phone.rotation.y = Math.PI`. Its `make` is only the sheet's showcase.
+- `phone` (Prop): `hold(K.gripR, SETS.phone.makePhone('incoming', text))`, then `phone.setScreen(name)`; names in `SETS.phone.SCREENS` (incl. `in_call`, with a timer and a red hang-up button). `text` (optional) overrides any of `SETS.phone.TEXT`: `caller`, `clock`, `timer`, `day`, `missed`, `missedRow`, `note` (2 lines), `chat` (`[text, mine]` bubbles, `\n` for a second line). The phone keeps its text for later `setScreen` calls; `setScreen(name, text)` swaps it. The screen faces the holder; turn it to camera with `phone.rotation.y = Math.PI`. Its `make` is only the sheet's showcase.
 - Optional `sheet(t, { kevin, daniel, camera })` on a Set: called each frame after the sheet's own posing and camera, so a Set can sit the cast or show extra framings (lengthen its spec's `hold` to fit).
 - `kevins_car` (T07): Kevin's beat-up car (a Prop), shown on a street. `SETS.kevins_car.car(parent)` builds just the car (`{ root, wheel, phoneSpot }`), `drive(t)` seats a Rig at the wheel (add its root to `car.root`), `frame(camera, car, 'windshield' | 'side')` sets the 9:16 framings. Left-hand drive (US): the driver sits on the car's left (+x); both framings look in from the driver's side (3/4 front, and through the open driver's window), so the wheel reads screen-left and Kevin's face shows. Sheet: orbit, windshield from 6 s, side window from 9.5 s, phone in Kevin's hand from 11.5 s (13.5 s).
 - `store_counter` (T10): a returns desk: teal counter (top y 3.1, z -3.4) with a register, card reader, bell and a returned box; RETURNS and "NO RECEIPT? NO RETURN." signs on the back wall (z -9). Grip Props on their own: `hold(K.gripR, SETS.store_counter.makeReceipt())`, `hold(K.gripL, SETS.store_counter.makeCash())`, printed on both faces. Its `sheet` hook puts them in Grips.
@@ -51,7 +66,6 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - A syntax error or a throw at load in any `sets/*.js` gives a silent blank render, not a failed build. If a render comes out empty, check the Set files first.
 - Left and right: with an object's nose (or a Rig's face) towards +z, its own left is +x. It's easy to get backwards (it flips a car to right-hand drive), so check it.
 - Limits left in the v1 Sets (fix when an episode needs it):
-  - `phone`: the screen text is fixed to episode 01 wording ("UNKNOWN", "40 MISSED CALLS", fixed chat lines). It's marked with a `shortcut:` comment; add a text option for the next episode that needs different words.
   - `gym`: the mirror reflects nothing, so a mirror beat shows Daniel's back. A face-on mirror selfie needs a fake reflection, such as a second Daniel behind the glass.
   - `supermarket`: pushing poses Kevin's arms behind the cart (`PUSH_ARMS`, `CART_REACH`). The handle isn't attached to his hands, so if the cart turns or Kevin moves, the scene keeps them lined up. The price strips have no numbers yet.
   - `supermarket` and `restaurant` each carry their own copy of a `decal` helper. Lift it into our layer of `rigs.js` when a third Set needs it.

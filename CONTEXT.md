@@ -39,7 +39,3 @@ _Avoid_: set preview, turntable
 **Bit**:
 A named, timed sequence of Poses and faces that one Rig performs, such as Kevin shaking his phone at the sky.
 _Avoid_: gag, routine, move
-
-**Ghost Kevin**:
-Kevin's Rig shown with a ghost look. It is a visual state, not a separate character.
-_Avoid_: soul, spirit
