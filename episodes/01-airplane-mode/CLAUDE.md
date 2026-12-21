@@ -1,6 +1,6 @@
 # 01: Airplane Mode
 
-Status: `done` (final ElevenLabs take B, voice "roblox", 46.2 s, generated 2026-12-19; re-timed and muxed to `out/final.mp4`. Waiting on the user: final review. Take A is kept in `scene/audio/elevenlabs/` as an alternative.)
+Status: `done` (final ElevenLabs take B, voice "roblox", 46.2 s, generated 2026-12-19; re-timed and muxed to `out/final.mp4`. Approved by the user 2026-12-20. Take A is kept in `scene/audio/elevenlabs/` as an alternative.)
 
 ULPT: if you're stuck on an annoying call, put your phone on airplane mode instead of just hanging up. The other person sees "call failed" instead of "call ended".
 
