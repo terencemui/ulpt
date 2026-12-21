@@ -77,8 +77,8 @@ A change request sends the episode back to the earliest stage it touches: a scri
 
 
 ## Environment (roblox setup)
-- Roblox skill: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Don't run its `build.py` directly: build through `assets/build.py <spec.json>`, which pastes the shared rigs and the spec's scene into one page and then runs the skill's build. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode. The wrapper is pinned to skill v1.2.0 and stops if the frozen STYLE KIT in `assets/rigs.js` was edited.
-- Skill kit: `/Users/terencemui/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/kit`. Node packages, Playwright Chromium and the word-timing model (Parakeet) are installed there. Rendering works.
+- Roblox skill: `~/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/skills/roblox` (`$SKILL_DIR`). Don't run its `build.py` directly: build through `assets/build.py <spec.json>`, which pastes the shared rigs and the spec's scene into one page and then runs the skill's build. It renders 4.4 s plus the spec's `hold`, so set `hold` for a full-length episode. The wrapper is pinned to skill v1.2.0 and stops if the frozen STYLE KIT in `assets/rigs.js` was edited.
+- Skill kit: `~/.claude/plugins/cache/claude-animation-skills/animation-skills/1.2.0/kit`. Node packages, Playwright Chromium and the word-timing model (Parakeet) are installed there. Rendering works.
 - **Python lives in `ulpt/.venv`** (Python 3.12: numpy, sherpa-onnx, and the draft-voice packages kokoro-onnx, scipy, soundfile). Use it as the skill's `$PY`: the skill's default `$KIT/.venv` does not exist and must not be created.
   - Word timings: `.venv/bin/python "$KIT/words.py" audio/vo.wav script.json` (tested on the model's sample audio). `captions.py` needs no packages.
 - The draft voice needs the kit's Kokoro voice. Its packages are in `ulpt/.venv`; don't run `setup.sh --voice`, which would create `kit/.venv`.
