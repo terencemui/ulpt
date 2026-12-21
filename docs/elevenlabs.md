@@ -1,6 +1,6 @@
 # ElevenLabs audio tags (v3/v4)
 
-Voice choice and the final-voice workflow stay in the root `CLAUDE.md` (Voiceover).
+Voice choice and the final-voice workflow stay in the root `AGENTS.md` (Voiceover).
 
 These apply to `vo-elevenlabs.txt`, the text the user pastes into ElevenLabs. Inline in square brackets. Source: ElevenLabs docs (Eleven v3 prompting guide, audio tags help page). Tags are examples, not a fixed list. Test before relying on one.
 - **Models:** `eleven_v4` (recommended), `eleven_v3`, `eleven_v4_turbo`.

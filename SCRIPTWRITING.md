@@ -1,6 +1,6 @@
 # Scriptwriting principles
 
-Craft guidance for ULPT scripts. Series rules (tone, profanity, captions, length) live in `CLAUDE.md`. This file covers how to make a script excellent rather than just good.
+Craft guidance for ULPT scripts. Series rules (tone, profanity, captions, length) live in `AGENTS.md`. This file covers how to make a script excellent rather than just good.
 
 Goal: leaving at any second should feel like a loss, and the ending should make people rewatch, comment or share.
 

@@ -1,6 +1,6 @@
 # review
 
-A local page for the user to review a batch of work, such as tickets, renders or episodes, and hand feedback back to Claude.
+A local page for the user to review a batch of work, such as tickets, renders or episodes, and hand feedback back to the coding agent.
 
 - `index.html` is the page. It's generic: don't put review content in it.
 - `review.js` holds the content of one review as `window.REVIEW`. Replace it for each new review. Earlier reviews stay in git history.
@@ -28,5 +28,5 @@ A local page for the user to review a batch of work, such as tickets, renders or
    ```
 2. Check that every path exists, then open `review/index.html` in the browser.
 3. The user ticks "Approved" and writes change requests per item. These save in the browser, keyed by `id`.
-4. The user clicks **Save feedback**. It downloads `~/Downloads/ulpt-review-<id>.json` (the browser may add ` (1)` if that file already exists), and Claude reads it from there.
+4. The user clicks **Save feedback**. It downloads `~/Downloads/ulpt-review-<id>.json` (the browser may add ` (1)` if that file already exists), and the agent reads it from there.
 5. After fixes, update the item's `notes` with what changed (for example "Re-rendered after your feedback (PR #N): …") and ask the user to reload.

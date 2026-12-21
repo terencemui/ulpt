@@ -31,4 +31,4 @@
 
 ## Notes
 - Four f-bombs (user asked for them back; over the series' 1-3 guide), spoken uncensored in the VO, censored in captions: "twenty fucking minutes", "forty more fucking minutes", "No one fucking yapping at you", "no fucking clouds".
-- New phone screen text needed: `SETS.phone` text is fixed to the old wording (see `assets/CLAUDE.md`). Needs a call timer and her chat lines; "40 MISSED CALLS" exists.
+- New phone screen text needed: `SETS.phone` text is fixed to the old wording (see `assets/AGENTS.md`). Needs a call timer and her chat lines; "40 MISSED CALLS" exists.
