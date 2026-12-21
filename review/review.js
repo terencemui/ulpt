@@ -1,35 +1,27 @@
 // Data for one review. Replace this file for the next review (the last one stays in git history).
 window.REVIEW = {
-  id: 'ep01-draft-5',  // unique per review: names the saved ticks and the feedback file
-  title: 'ULPT review: Episode 01 draft render (round 5) + phone Set sheet',
-  sub: 'First animation pass of the approved Version A script, timed to the Kokoro draft voice, plus the phone Prop change it needed.',
+  id: 'ep02-draft-4',  // unique per review: names the saved ticks and the feedback file
+  title: 'ULPT review: Episode 02 draft render (round 4)',
+  sub: 'Shot 9 fixed: Daniel no longer clips into the door. Everything else is as in round 3.',
   repo: 'https://github.com/terencemui/ulpt',
   global: [
-    '<b>Draft voice only:</b> the voice is Kokoro (am_michael), used just to time beats and captions. Its delivery is not the final read. After you approve, you make the ElevenLabs take from <code>vo-elevenlabs.txt</code> and drop it at <code>scene/audio/vo.wav</code>, then I re-time everything.',
-    '<b>Length:</b> the draft now runs 46.3 s. ElevenLabs has run about 30% slower than Kokoro, so the final could land in the mid-50s, over the 30–45 s target.',
-    '<b>Re-timing is now one command:</b> the scene reads every time from named words (<code>scene/timing.py</code> → the <code>T</code> block in <code>scene.js</code>), so your ElevenLabs take needs <code>words.py</code> + <code>timing.py</code> and a rebuild, no hand edits.',
-    '<b>Not committed:</b> nothing from this pass is committed yet.',
+    '<b>Draft voice only:</b> Kokoro (am_michael), used just to time beats and captions. After you approve, you make the ElevenLabs take from <code>vo-elevenlabs.txt</code> and drop it at <code>scene/audio/vo.wav</code>; then <code>words.py</code> + <code>timing.py</code> + a rebuild re-time everything.',
+    '<b>Length:</b> the draft runs 36.5 s (was 39.8 s). ElevenLabs has run about 30% slower than Kokoro, so the final could land around 47 s.',
+    '<b>Not committed:</b> the scene files are not committed yet.',
   ],
   items: [
-  { id: 'ep01', title: 'Episode 01: Airplane Mode (draft render, round 5)', video: '../episodes/01-airplane-mode/out/ep01-draft.mp4',
-    links: [['script.md', '../episodes/01-airplane-mode/script.md'], ['scene.js', '../episodes/01-airplane-mode/scene/scene.js']],
+  { id: 'ep02', title: 'Episode 02: The Laundry Key (draft render, round 4)', video: '../episodes/02-laundry-key/out/ep02-draft.mp4',
+    sheet: '../episodes/02-laundry-key/out/ep02.sheet.jpg',
+    links: [['script.md', '../episodes/02-laundry-key/script.md'], ['scene.js', '../episodes/02-laundry-key/scene/scene.js']],
     what: [
-      'All 18 beats from <code>script.md</code>, keyed to the draft word timings. 21 captions, censored, 1–3 words (two-line when long).',
-      'Car shots are straight on through the windshield (the Set\'s 3/4 windshield framing put the A-pillar across Kevin\'s face in close-ups), plus the side-window shot for the lean-back and the clock beat.',
-      'Inserts: Kevin\'s phone over a blurred car backdrop with his plain block fist, no finger (hovers just under the hang-up button, taps the airplane tile twice); his aunt\'s phone over pink floral wallpaper, no hand, so she stays off screen. Her screens read KEVIN; his read AUNTIE.',
-      '<b>Ghost Kevin cut.</b> "Nobody calls back" shows Kevin at peace, hands behind his head; at "But airplane mode has to come off" his eyes snap open, then squint on "amateurs".',
-      'New episode-only Prop: a dashboard clock that ticks 12:47 → 12:51 over "You wait four minutes. Not three."',
-      'Clear sky throughout (no clouds anywhere in the scene), with a sun in the hard-cut sky shot.',
+      '<b>New laundry room, built inside the episode</b> (not a shared Set): a basement with five coin washers, a "$2.50 PER LOAD" sign, a wall clock at 3:00, and a door on the left wall for Daniel. Each washer has a display (blinking INSERT $2.50, then START or RUNNING), a keyhole, a coin slot, and a glass door. Only Kevin\'s washer runs, with a normal load of clothes tumbling in it.',
+      '<b>Hook:</b> extreme close-up of the blinking INSERT $2.50 with a key on a blue lanyard swinging into frame. Then a low side shot of Kevin putting the key in, and the panel flips to START.',
+      '<b>Beats:</b> the key held up like a medal ($8); a wide shot of Kevin alone at 3 AM; a punch-in on the sign; a head shake on "like animals"; the door creaks open (punch-in on Kevin, frozen); the clock; Daniel in the doorway curling his shaker; Daniel\'s point of view on the key in the running washer; the silent nod; Daniel\'s phone with the "LAUNDRY HACK" post, views ticking to 2.1M, with a punch-in on "his hack".',
+      '<b>Locks:</b> a small padlock on the keyhole; Kevin\'s second key pops onto his lanyard ($12); a huge brass lock drops onto the first one on "bigger f*cking lock" (Kevin angry); a giant third key on the lanyard bends him over ($30); a close-up of his face for $50.',
+      '<b>Ending:</b> the hook framing again, with the giant lock hanging under the panel. Kevin\'s fist feeds quarters into the slot, and the display counts down from $2.50. The last 0.3 s is the first frame again, so the video loops.',
+      '<b>Captions:</b> every spoken word, 1–3 at a time (46 in all), censored, with money as figures ($2.50, $8, $12, $30, $50).',
     ],
-    notes: '<b>Changed after your feedback:</b> round 5: the silent timer shot after the hook is gone (the voice runs straight on into "Rule one"), and the car glass is hidden, so the front close-ups are no longer washed out. Round 4: the red hang-up icon now lies flat (the standard hang-up shape). Round 3: the poking finger is now the whole fist. Round 2: share line cut (it now hard-cuts on "Your signal is."), "she said" back in the opening line (Kokoro reads it without a pause; ElevenLabs is untested), Ghost Kevin cut. Rough spots I know of: the arm\'s-length "owes you money" phone is small and partly behind his arm; the shake-at-the-sky beat shakes the phone up at the windshield rather than leaning out of the window (the seated Rig can\'t lean out cleanly); the call-back beat (8–12 s) is shown literally, though the narration frames it as what would happen. No sunbeam on the lean-back yet.' },
-  { id: 'phone', title: 'Phone Prop: text option + in-call screen (shared Set change)', video: '../assets/sheet/sets/phone.mp4', sheet: '../assets/sheet/sets/phone.sheet.jpg',
-    what: [
-      '<code>makePhone(screen, text)</code>: an optional second argument overrides any of <code>SETS.phone.TEXT</code> (caller, clock, timer, day, missed count, missed-call row, notification lines, chat bubbles). Defaults are the old wording, so nothing else changes.',
-      'Chat bubbles can wrap onto several lines with <code>\\n</code>.',
-      'New <code>in_call</code> screen: caller, running timer, mute/keypad/speaker, red hang-up.',
-      'Hang-up icons (decline, in call, call ended) now lie flat with the ends down, the standard hang-up shape, instead of a tilted hook.',
-      'The sheet\'s screen board is now 4 rows (10 screens); the close-up was pulled back to fit. <code>assets/CLAUDE.md</code> updated and the old "text is fixed" limit removed. Tests pass (12).',
-    ],
-    notes: 'A shared Prop change, so it counts as done only once you approve this sheet.' },
-],
+    notes: 'Re-rendered after your feedback: in shot 9 the door now folds back against the wall, so it no longer cuts through Daniel\'s arm and shaker, and the dark doorway behind him is visible (it was hidden behind a white panel). From round 3: captions show every word, without the grey shadow and constant wobble; the $2.50 sign, washer displays and Daniel\'s phone are painted at 3 to 6 times the resolution. From round 2: cut "You wash smarter. One sock per machine." and "He sees the socks.", their shots and the ONE SOCK caption. The voice is the same take with those lines spliced out, plus a 0.25 s pause before "He nods." Things to look at: (1) In the key-in shot, Kevin\'s fist covers the keyhole, so the key itself only reads from the next shots on. (2) The huge $30 key reads mostly as a big gold ring on his chest.',
+  },
+  ],
 };

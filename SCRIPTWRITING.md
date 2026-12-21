@@ -17,7 +17,7 @@ If time is short, fix the top three first: hook, VO/visual gap, escalation.
 6. **Visual change every 2-3 seconds.** Each beat names its shots (wide, close-up, insert, reaction), so the animation inherits the pacing. A change can be a hard cut, a punch-in (a tighter framing of the same shot), an angle change or an insert (a phone screen, a receipt). Every cut shows something new: a reaction, a detail or a consequence. The VO/visual gap often lands best on a hard cut: the voiceover says "mutually beneficial exchange", then cut to Kevin taking the stack. Hold a shot longer only for a deliberate silent beat, which works because everything around it moves fast. Favor punch-ins and angle changes inside one Set over new locations: a new framing is a few lines in `scene.js`, but a new Set must be built and approved.
 7. **Payoff twist.** The ending changes how you see what came before (for example, Daniel turning Kevin's game back on him). Plant a detail early that pays off at the end. The strongest version is a callback: the last line reuses the early detail with its meaning flipped ("You call him. He's doing laundry."), or renames the scheme ("Technically, it's a tax.").
 8. **Density.** Every line does two jobs: it moves the plot and it's funny or shows character. Use the time you save on silent beats. Keep lines short and in the present tense: one idea per sentence, about one line per 2-3 seconds, so each line can carry its own shot. End each line on the word that gets the laugh ("He brought a book."). Put the f-bombs on punchlines, as intensifiers ("Of f*cking course he does."), not in setup lines.
-9. **Works muted.** The visuals plus the 1-3 word captions tell the story without audio. Every frame is interesting on its own.
+9. **Works muted.** The visuals plus the captions (every spoken word, 1-3 at a time) tell the story without audio. Every frame is interesting on its own.
 10. **Specificity.** Use exact numbers and details: "$0.04 per card. You did the math. Twice." This is a polish pass.
 11. **Ending: a loop or a share line.** Both work; pick whichever fits the script, and don't bend a script to fit either one.
    - **Loop:** cut hard on the punchline, or lead the last line back into the first.
@@ -32,7 +32,7 @@ If time is short, fix the top three first: hook, VO/visual gap, escalation.
 6. **Screenshot test:** pause anywhere. Is the frame interesting on its own? No dead stretches.
 7. **Rewatch test:** something is planted early that only pays off at the end.
 8. **Midpoint test:** at roughly the halfway mark, a turn opens a new question.
-9. **Shot test:** every beat lists its shots, and no shot runs longer than about 3 seconds unless it's a planned silent hold.
+9. **Shot test:** every shot is numbered, 1 to the end, one table row per shot, and no shot runs longer than about 3 seconds unless it's a planned silent hold.
 
 ## Revising this file
 This ranking is general short-form craft, plus lessons from two reference scripts in `examples/` (both over 1M views), not channel data. Once uploads have retention graphs, re-rank based on where viewers actually drop off.

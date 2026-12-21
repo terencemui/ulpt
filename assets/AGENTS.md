@@ -24,7 +24,7 @@ Everything here is in the `/animation-skills:roblox` style. See ADR 0001 (`docs/
 - **Replaced or ignored:**
   - Its build command and copying `template.html` (use `build.py` with `"scene"`, above).
   - Its "First use" setup (the kit is installed, and Python is `ulpt/.venv`).
-  - Its three-caption Step 1 (ULPT uses many 1-3 word captions timed to the voiceover).
+  - Its three-caption Step 1 (ULPT captions show every spoken word, 1-3 at a time, timed to the voiceover).
   - Its "hand over the mp4" step (ULPT muxes the voice and follows the episode stages in the root `AGENTS.md`).
   - The lava spec fields `lines`, `oof`, `board`, `hoodie`, `beanie` and its timeline. Custom spec fields still reach the scene as `SPEC.<field>`.
 

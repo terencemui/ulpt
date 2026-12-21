@@ -22,7 +22,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 
 ## Cast and narration rules
 - Cast so far: Kevin and Daniel only. No supporting cast yet; characters outside this pair stay off screen unless a script needs them.
-- Characters never speak. The second-person voiceover carries the story, and captions are 1-3 words. What others say is reported in the narration ("He says, see?").
+- Characters never speak. The second-person voiceover carries the story, and captions show every word of it (see Video format). What others say is reported in the narration ("He says, see?").
 - Silent beats are fine and often funnier than narrating them.
 
 ## Tone
@@ -34,7 +34,8 @@ Animated short-form video series. Each video is a script explaining one "unethic
 ## Video format
 - Vertical 9:16, (aim for about 30-45 seconds), one tip per video. Check the length against the final ElevenLabs take, not the Kokoro draft: ElevenLabs runs about 30% slower than the draft, so write roughly 150 words and add extra narration lines (not silent padding) if the take comes in short.
 - Structure: hook, the tip, a funny payoff, then an ending that either loops or closes on a share line (see `SCRIPTWRITING.md`; neither is preferred). No running savings tally.
-- Style: Roblox-type blocky 3D (soft rounded plastic people, simple drawn faces, bright clean sets, big clear poses, 1-3 word white captions with a dark outline, timed to voiceover). Silly, never scary. No Roblox logos, avatars or game names.
+- Style: Roblox-type blocky 3D (soft rounded plastic people, simple drawn faces, bright clean sets, big clear poses, white captions with a dark outline, timed to voiceover). Silly, never scary. No Roblox logos, avatars or game names.
+- **Captions show every spoken word**, 1-3 words at a time, timed to the voiceover, never just the key words. Money and clock times read as figures (`$2.50`, `3 AM`), and profanity is censored (see Tone). Keep them sharp: one size, no shadow, still after a quick pop, inside the frame. Generate them from `audio/vo.words.json`; episode 02 has the working version (`captions()` in `scene/timing.py`, and the caption code in `scene/scene.js`).
 
 ## Production plan
 1. **Reusable assets first**, built with `/animation-skills:roblox`:
@@ -45,7 +46,7 @@ Animated short-form video series. Each video is a script explaining one "unethic
 3. Then scripts and videos, one per tip.
 
 ## Workflow (per episode)
-1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration, captions) and the tagged `vo-elevenlabs.txt` (tags: `docs/elevenlabs.md`). Revise with the user until approved.
+1. **Script:** read `SCRIPTWRITING.md` first and run its checklist before handing a draft over. Write `script.md` (beats, narration; no caption column, since captions are the narration; always number the shots 1, 2, 3... through the whole script, one table row per shot, and use the same numbers in `scene.js`) and the tagged `vo-elevenlabs.txt` (tags: `docs/elevenlabs.md`). Revise with the user until approved.
 2. **Animate + draft voiceover:** run `/animation-skills:roblox` in the episode's `scene/`, writing only a scene script (`scene.js`) and its spec (with `"scene": "scene.js"`). Never copy the rigs or the template into the episode. Build with the wrapper: `python3 ../../../assets/build.py <spec.json>` (same flags as the skill's build, e.g. `--snap`). The draft voiceover (Kokoro) exists only to time the animation and captions. Claude does not call the ElevenLabs MCP.
 3. **Review:** the user watches the render and approves or asks for changes (script, animation, or both).
 4. **Final voiceover (user, manual):** after approval, the user generates the final voice in ElevenLabs from `vo-elevenlabs.txt` and drops it at `scene/audio/vo.wav`.
@@ -72,10 +73,10 @@ A change request sends the episode back to the earliest stage it touches: a scri
 ## Voiceover
 - **Draft voice (Claude):** a Kokoro voice, used only to time the animation and captions. The roblox skill has no voice tool. The kit's Kokoro script is `skills/stick-figure/engine/tools/tts_kokoro.py`. Its packages (`kokoro-onnx`, `scipy`, `soundfile`) are installed in `ulpt/.venv` (see Environment).
 - **Final voice (user, manual):** the user generates it in ElevenLabs from `vo-elevenlabs.txt` after approving the animation. Claude does not call the ElevenLabs MCP for this series, unless the user asks.
-- Planned ElevenLabs voice: roblox (`voice_id` `fA48gxyMTe976pfQpvM3`), model `eleven_v4`.
+- ElevenLabs voice: roblox (`voice_id` `fA48gxyMTe976pfQpvM3`), model `eleven_v4` only. Never `eleven_v3`.
 - Output goes to `audio/vo.wav` in the episode's `scene/`. Convert the final take with `ffmpeg -i <take> -ac 1 -ar 44100 audio/vo.wav` if needed. The final file replaces the draft, so timings must be re-run.
 - The roblox build renders a silent mp4. Add the voice afterwards: `ffmpeg -i video.mp4 -i audio/vo.wav -c:v copy -c:a aac -shortest final.mp4`.
-- ElevenLabs audio tags (v3/v4) for `vo-elevenlabs.txt`: see `docs/elevenlabs.md`.
+- ElevenLabs audio tags (v4) for `vo-elevenlabs.txt`: see `docs/elevenlabs.md`.
 
 
 ## Environment (roblox setup)
