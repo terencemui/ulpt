@@ -1,6 +1,6 @@
 # 01: Airplane Mode
 
-Status: `awaiting-final-vo` (animation and phone Set sheet approved 2026-12-19. Waiting on the user: ElevenLabs take from `vo-elevenlabs.txt` at `scene/audio/vo.wav`. Then: `words.py` on it, `python3 timing.py`, set the spec's `hold` to the voice end + ~0.45 - 4.4, rebuild, mux `final.mp4`.)
+Status: `done` (final ElevenLabs take B, voice "roblox", 46.2 s, generated 2026-12-19; re-timed and muxed to `out/final.mp4`. Waiting on the user: final review. Take A is kept in `scene/audio/elevenlabs/` as an alternative.)
 
 ULPT: if you're stuck on an annoying call, put your phone on airplane mode instead of just hanging up. The other person sees "call failed" instead of "call ended".
 
@@ -15,4 +15,4 @@ ULPT: if you're stuck on an annoying call, put your phone on airplane mode inste
 
 ## Files
 - `script.md`, `vo-elevenlabs.txt`, `script.json`: the script, the ElevenLabs text and the word-timing text.
-- `scene/`: `scene.js` and its spec `ep01.roblox.json` (`"scene": "scene.js"`); `audio/` holds the Kokoro draft (`vo.wav`) and its word timings (`vo.words.json`). Renders go to `out/` (git-ignored): `ep01.mp4` silent, `ep01-draft.mp4` with the draft voice. No copy of the rigs or template. Build from `scene/` with `python3 ../../../assets/build.py <spec.json>` (the wrapper pastes in `assets/rigs.js` and `assets/sets/`). Use the shared `SETS.phone` and `SETS.kevins_car`.
+- `scene/`: `scene.js` and its spec `ep01.roblox.json` (`"scene": "scene.js"`); `audio/` holds the final ElevenLabs voice (`vo.wav`, from `elevenlabs/takeB.mp3`) and its word timings (`vo.words.json`); the Kokoro draft is kept as `vo_kokoro_draft.wav` and `vo_kokoro.words.json`. Renders go to `out/` (git-ignored): `ep01.mp4` silent, `ep01-draft.mp4` with the draft voice, `final.mp4` with the final voice. No copy of the rigs or template. Build from `scene/` with `python3 ../../../assets/build.py <spec.json>` (the wrapper pastes in `assets/rigs.js` and `assets/sets/`). Use the shared `SETS.phone` and `SETS.kevins_car`.

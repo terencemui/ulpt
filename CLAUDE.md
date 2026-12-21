@@ -70,7 +70,7 @@ A change request sends the episode back to the earliest stage it touches: a scri
 ## Voiceover
 - **Draft voice (Claude):** a Kokoro voice, used only to time the animation and captions. The roblox skill has no voice tool. The kit's Kokoro script is `skills/stick-figure/engine/tools/tts_kokoro.py`. Its packages (`kokoro-onnx`, `scipy`, `soundfile`) are installed in `ulpt/.venv` (see Environment).
 - **Final voice (user, manual):** the user generates it in ElevenLabs from `vo-elevenlabs.txt` after approving the animation. Claude does not call the ElevenLabs MCP for this series, unless the user asks.
-- Planned ElevenLabs voice: Lazarus Liew - Southeast Asian English (`voice_id` `yEgon8WYkQ5wZh49byZr`), model `eleven_v4`.
+- Planned ElevenLabs voice: roblox (`voice_id` `fA48gxyMTe976pfQpvM3`), model `eleven_v4`.
 - Output goes to `audio/vo.wav` in the episode's `scene/`. Convert the final take with `ffmpeg -i <take> -ac 1 -ar 44100 audio/vo.wav` if needed. The final file replaces the draft, so timings must be re-run.
 - The roblox build renders a silent mp4. Add the voice afterwards: `ffmpeg -i video.mp4 -i audio/vo.wav -c:v copy -c:a aac -shortest final.mp4`.
 - ElevenLabs audio tags (v3/v4) for `vo-elevenlabs.txt`: see `docs/elevenlabs.md`.
