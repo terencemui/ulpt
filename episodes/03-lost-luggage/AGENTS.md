@@ -1,6 +1,6 @@
 # 03: Lost Luggage
 
-Status: `script-approved` (2026-12-22; Claude builds the scene on the ElevenLabs voice.)
+Status: `final-render` (final ElevenLabs take B, voice "roblox", `eleven_v4`, 44.9 s, generated 2026-12-22; muxed to `out/final.mp4`. Waiting on the user's final approval.)
 
 ULPT (from r/UnethicalLifeProTips): when an airline delays your luggage, get a case number at the baggage desk, buy what you need, keep the receipts, and claim it back as "reasonable expenses".
 
@@ -15,4 +15,6 @@ ULPT (from r/UnethicalLifeProTips): when an airline delays your luggage, get a c
 
 ## Files
 - `script.md`: shots and narration. `vo-elevenlabs.txt`: the text for ElevenLabs.
-- `scene/`: empty until the script is approved.
+- `scene/`: `scene.js` and its spec `ep03.roblox.json`, `script.json` (narration for word timings), `timing.py` (writes the `T` cues and `CAPS` captions into `scene.js` from `audio/vo.words.json`). `audio/vo.wav` is take B; `audio/elevenlabs/takeA.mp3` is the alternative (45.1 s, "wear it" is slurred). There is no Kokoro draft. Renders go to `out/` (git-ignored): `ep03.mp4` silent, `final.mp4` with the voice.
+- Episode-only, built in `scene.js`: the baggage claim (belt, chutes, desk, bench), Kevin's shirt, sneakers, ski goggles, cap and cowboy hat, the suitcase, slip, phone screens, receipt and fee sign. The store's RETURNS signs and the office whiteboard are covered by boards in the scene; the shared Sets are unchanged.
+- To switch takes: `ep.py use <episode> A`, then `ep.py render <episode> final`.
