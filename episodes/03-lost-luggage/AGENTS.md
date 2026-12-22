@@ -1,6 +1,6 @@
 # 03: Lost Luggage
 
-Status: `final-render` (final ElevenLabs take B, voice "roblox", `eleven_v4`, 44.9 s, generated 2026-12-22; muxed to `out/final.mp4`. Waiting on the user's final approval.)
+Status: `done` (final ElevenLabs take B, voice "roblox", `eleven_v4`, 44.9 s, generated 2026-12-22; muxed to `out/final.mp4`. Approved by the user 2026-12-22. Take A is kept in `scene/audio/elevenlabs/` as an alternative.)
 
 ULPT (from r/UnethicalLifeProTips): when an airline delays your luggage, get a case number at the baggage desk, buy what you need, keep the receipts, and claim it back as "reasonable expenses".
 
