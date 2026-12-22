@@ -1,6 +1,6 @@
 # 02: The Laundry Key
 
-Status: `awaiting-final-vo` (user approved draft render round 4 on 2026-12-21. Next: the user generates the ElevenLabs take from `vo-elevenlabs.txt` and drops it at `scene/audio/vo.wav`.)
+Status: `done` (final ElevenLabs take A, voice "roblox", `eleven_v4`, 37.1 s, generated through the ElevenLabs MCP at the user's request on 2026-12-21; re-timed and muxed to `out/final.mp4`. Approved by the user 2026-12-21. Take B is kept in `scene/audio/elevenlabs/` as an alternative.)
 
 ULPT (from r/UnethicalLifeProTips): buy a key for your building's washer/dryer control panel (not the coin box) and never pay for laundry again.
 
@@ -16,6 +16,6 @@ ULPT (from r/UnethicalLifeProTips): buy a key for your building's washer/dryer c
 
 ## Files
 - `script.md`: beats, narration, captions. `vo-elevenlabs.txt`: the text for ElevenLabs.
-- `scene/`: `scene.js` and its spec `ep02.roblox.json` (`"scene": "scene.js"`), `script.json` (the narration for the Kokoro draft and word timings), `timing.py` (writes the `T` cue block and the `CAPS` captions in `scene.js` from `audio/vo.words.json`). `audio/vo.wav` is the Kokoro draft for now, with the draft 6 cuts spliced out (`audio/vo_kokoro.wav` is the uncut draft 5 take). Renders go to `out/` (git-ignored): `ep02.mp4` silent, `ep02-draft.mp4` with the draft voice.
+- `scene/`: `scene.js` and its spec `ep02.roblox.json` (`"scene": "scene.js"`), `script.json` (the narration for the Kokoro draft and word timings), `timing.py` (writes the `T` cue block and the `CAPS` captions in `scene.js` from `audio/vo.words.json`). `audio/vo.wav` is the final ElevenLabs voice (from `audio/elevenlabs/takeA.mp3`; `takeB.mp3` is the alternative). The Kokoro draft is kept as `audio/vo_kokoro_draft.wav` and `audio/vo_kokoro_draft.words.json` (`audio/vo_kokoro.wav` is the uncut draft 5 take). Renders go to `out/` (git-ignored): `ep02.mp4` silent, `ep02-draft.mp4` with the draft voice, `final.mp4` with the final voice.
 - The laundry room, keys, locks, laundry load and Daniel's post screen are built in `scene.js` (episode-only), per the rule that items stay in the episode until a second video reuses them.
 - Re-time after a new take: `.venv/bin/python "$KIT/words.py" audio/vo.wav script.json`, then `python3 timing.py` (it prints the `hold` to set in the spec), then rebuild with `python3 ../../../assets/build.py ep02.roblox.json`.

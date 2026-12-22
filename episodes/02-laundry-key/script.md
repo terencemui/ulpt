@@ -13,30 +13,30 @@
 | Shot | Time | Picture | Narration |
 |---|---|---|---|
 | 1 | 0:00 | Extreme close-up: washer display blinks INSERT $2.50. A tiny key on Kevin's conference lanyard swings into frame like a hypnotist's watch. | The washer wants two fifty. |
-| 2 | 0:02 | Hard cut, low angle: Kevin, deadpan, slots the key in the control panel. Panel flips to green START. | You give it a key. |
+| 2 | 0:01 | Hard cut, low angle: Kevin, deadpan, slots the key in the control panel. Panel flips to green START. | You give it a key. |
 | 3 | 0:03 | Medium: Kevin holds the key up like a medal, smug. | It cost eight dollars. |
 | 4 | 0:04 | Wide: Kevin alone in the basement, his one load running, wall clock at 3:00. Smug. | You haven't paid for laundry in three years. |
-| 5 | 0:07 | Punch-in on the "$2.50 PER LOAD" sign. | Everyone else pays two fifty a load. |
+| 5 | 0:06 | Punch-in on the "$2.50 PER LOAD" sign. | Everyone else pays two fifty a load. |
 | 6 | 0:09 | Cut back: Kevin shakes his head, sorry for everyone. | Like animals. |
 | 7 | 0:10 | Door creaks open (off screen). Punch-in on Kevin, frozen. | But you're not the only one up at |
-| 8 | 0:12 | Insert: the wall clock. | three AM. |
-| 9 | 0:13 | Daniel in the doorway: shaker, sunglasses on his head. | Daniel does laundry at three. He lifts at four. |
-| 10 | 0:16 | Daniel's POV pan: the key in the running washer. | He sees the key. |
-| 11 | 0:17 | Two-shot: Daniel slowly nods. Kevin frozen. | He nods. |
-| 12 | 0:18 | Insert: Daniel's phone, a video post "LAUNDRY HACK", view count ticking up to 2.1M. | By morning, it has two million views. He calls it |
-| 13 | 0:21 | Punch-in on the post's title. | his hack. |
+| 8 | 0:11 | Insert: the wall clock. | three AM. |
+| 9 | 0:12 | Daniel in the doorway: shaker, sunglasses on his head. | Daniel does laundry at three. He lifts at four. |
+| 10 | 0:15 | Daniel's POV pan: the key in the running washer. | He sees the key. |
+| 11 | 0:16 | Two-shot: Daniel slowly nods. Kevin frozen. | He nods. |
+| 12 | 0:17 | Insert: Daniel's phone, a video post "LAUNDRY HACK", view count ticking up to 2.1M. | By morning, it has two million views. He calls it |
+| 13 | 0:20 | Punch-in on the post's title. | his hack. |
 | 14 | 0:21 | Close-up: a small lock now sits over the control panel. | So the landlord puts a lock on the |
 | 15 | 0:23 | Medium: Kevin squints at it. | panel. |
-| 16 | 0:24 | Kevin adds a second key to the lanyard, smug. | You buy a key. Twelve dollars. |
-| 17 | 0:26 | Hard cut: a much bigger lock drops onto the first lock. Kevin angry. | So he puts a bigger f*cking lock on the lock. |
-| 18 | 0:28 | Kevin adds a huge key. The lanyard sags; he hunches under it. | You buy a bigger key. Thirty dollars. |
+| 16 | 0:23 | Kevin adds a second key to the lanyard, smug. | You buy a key. Twelve dollars. |
+| 17 | 0:25 | Hard cut: a much bigger lock drops onto the first lock. Kevin angry. | So he puts a bigger f*cking lock on the lock. |
+| 18 | 0:27 | Kevin adds a huge key. The lanyard sags; he hunches under it. | You buy a bigger key. Thirty dollars. |
 | 19 | 0:30 | Close-up: Kevin's face, panicked, then deadpan. | You've spent fifty dollars to save two fifty. |
 | 20 | 0:33 | Extreme close-up, same framing as shot 1: INSERT $2.50, but this time Kevin's fist drops quarters in. | So you pay two fifty. Like a f*cking animal. |
-| 21 | 0:36 | Hard cut: shot 1's first frame again (the loop). | (none) |
+| 21 | 0:37 | Hard cut: shot 1's first frame again (the loop). | (none) |
 
 Captions: every spoken word, 1-3 at a time, with money as figures ($2.50, $8) and profanity censored. `scene/timing.py` writes them from the voice timings.
 
-(Times are from the draft voice; real times come from the final take. 8 + 12 + 30 = 50.)
+(Times are from the final ElevenLabs take. 8 + 12 + 30 = 50.)
 
 ## Notes
 - Two f-bombs, spoken uncensored in the VO, censored in captions: "a bigger fucking lock on the lock", "like a fucking animal".
